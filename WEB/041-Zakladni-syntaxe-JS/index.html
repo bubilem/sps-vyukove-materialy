@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Téma 041: Základní syntaxe JavaScriptu | WEB • SPŠ</title>
+  <meta name="description" content="Výuková prezentace SPŠ: Základní syntaxe JS – proměnné, konstanty, datové typy, operátory, pole, podmínky, cykly, funkce a vstup/výstup.">
+
+  <link rel="stylesheet" href="../../assets/css/presentation-core.css">
+  <link rel="stylesheet" href="../../assets/css/syntax/web.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-background">
+    <div class="bg-glow-1" style="background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);"></div>
+    <div class="bg-glow-2" style="background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%);"></div>
+    <div class="bg-grid-overlay"></div>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <div class="presentation-container">
+
+    <header class="presentation-header">
+      <div class="header-left">
+        <nav class="breadcrumb-nav" aria-label="Drobečková navigace">
+          <a href="../../index.html" class="breadcrumb-link" title="Centrální rozcestník SPŠ">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Rozcestník SPŠ
+          </a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="../index.html" class="breadcrumb-link" title="Předmět WEB">WEB</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item">041 Základní syntaxe JS</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="breadcrumbSlide">Snímek 1</span>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <span class="tag tag-exam" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.12);">Syntaxe &bull; Logika</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Přepnout motiv (Dark / Light)">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="slide-viewport">
+
+      <!-- SNÍMEK 1: Titulní -->
+      <section class="slide slide--title active" id="slide-1" data-title="Základní syntaxe JavaScriptu">
+        <div class="slide-content">
+          <div class="title-badge-group">
+            <span class="badge badge-accent">Předmět WEB &bull; Téma 041</span>
+            <span class="badge">Základy programování</span>
+            <span class="badge" style="border-color: rgba(249, 115, 22, 0.4); color: #fb923c;">Proměnné &bull; Podmínky &bull; Cykly &bull; Funkce</span>
+          </div>
+          <h1 class="hero-title">Základní syntaxe JavaScriptu</h1>
+          <p class="hero-subtitle">
+            Slovíčka a gramatika jazyka JS &bull; Proměnné a konstanty (<code>let</code>, <code>const</code>), datové typy, výpočty a logika (<code>===</code> vs. <code>==</code>), pole, větvení, cykly, moderní funkce a základní vstup/výstup.
+          </p>
+
+          <div class="summary-grid" style="margin-top: 2rem; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #f97316;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                Data &amp; Typy
+              </h4>
+              <p>Krabice na hodnoty (<code>const</code>, <code>let</code>), čísla, texty, pravdivost a pole.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #38bdf8;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                Logika &amp; Rozhodování
+              </h4>
+              <p>Podmínky <code>if</code>, <code>switch</code> a bezpečné porovnávání přes <code>===</code>.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #10b981;"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                Opakování (Cykly)
+              </h4>
+              <p>Zpracování seznamů pomocí <code>for</code>, <code>while</code> a <code>for...of</code>.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #a855f7;"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 12h6"></path><path d="M12 9v6"></path></svg>
+                Funkce &amp; I/O
+              </h4>
+              <p>Znovupoužitelné bloky kódu, šipkové funkce a komunikace s uživatelem.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 2: Proměnné a konstanty -->
+      <section class="slide" id="slide-2" data-title="Proměnné a konstanty">
+        <div class="slide-header">
+          <h2 class="slide-title">Proměnné a konstanty: <code>const</code> vs. <code>let</code></h2>
+          <p class="slide-subtitle">Představte si proměnnou jako popsanou krabici – u <code>let</code> můžete obsah vyměnit, u <code>const</code> je víko zapečetěné.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Moderní zápis (ES6+)</span>
+              <div class="code-block" style="font-size: 0.8rem; margin: 0.55rem 0;"><pre><code><span class="js-comment">// const = konstanta (nelze znovu přiřadit)</span>
+<span class="js-kw">const</span> <span class="js-var">MAX_LIVES</span> = <span class="js-num">3</span>;
+<span class="js-kw">const</span> <span class="js-var">playerName</span> = <span class="js-str">"Alex"</span>;
+
+<span class="js-comment">// let = proměnná (hodnota se může měnit)</span>
+<span class="js-kw">let</span> <span class="js-var">score</span> = <span class="js-num">0</span>;
+<span class="js-var">score</span> = <span class="js-var">score</span> + <span class="js-num">10</span>; <span class="js-comment">// OK: nyní 10</span></code></pre></div>
+              <div class="callout-box callout-success">
+                <strong>Zlaté pravidlo:</strong> Vždy začínejte s <code>const</code>. Teprve když zjistíte, že hodnotu potřebujete přepisovat (např. skóre nebo počítadlo), změňte ji na <code>let</code>.
+              </div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">Proč už nepoužívat var?</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                Staré klíčové slovo <code>var</code> ignoruje hranice bloků <code>{ ... }</code> (např. uvnitř <code>if</code> nebo <code>for</code>) a dovoluje náhodně přepsat stejnou proměnnou dvakrát. V moderním JS se <code>var</code> nepoužívá.
+              </p>
+              <ul class="styled-list" style="font-size: 0.84rem; margin-top: 0.6rem;">
+                <li><strong>Názvy v JS:</strong> Používejte <code>camelCase</code> (<code>totalPrice</code>, <code>isLoggedIn</code>).</li>
+                <li><strong>Konstanty projektu:</strong> Pevná maxima pište <code>UPPER_SNAKE_CASE</code> (<code>MAX_ATTEMPTS</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 3: Datové typy -->
+      <section class="slide" id="slide-3" data-title="Datové typy a Template Literals">
+        <div class="slide-header">
+          <h2 class="slide-title">Základní datové typy a skládání textu</h2>
+          <p class="slide-subtitle">JavaScript rozpozná typ hodnoty automaticky. Zjistit ho můžete operátorem <code>typeof</code>.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">5 nejdůležitějších typů</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.55rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">city</span> = <span class="js-str">"Praha"</span>;      <span class="js-comment">// string (text)</span>
+<span class="js-kw">const</span> <span class="js-var">price</span> = <span class="js-num">199.5</span>;       <span class="js-comment">// number (celé i desetinné)</span>
+<span class="js-kw">const</span> <span class="js-var">isOnline</span> = <span class="js-kw">true</span>;     <span class="js-comment">// boolean (true / false)</span>
+<span class="js-kw">let</span> <span class="js-var">emptySlot</span>;             <span class="js-comment">// undefined (zatím bez hodnoty)</span>
+<span class="js-kw">const</span> <span class="js-var">selectedUser</span> = <span class="js-kw">null</span>; <span class="js-comment">// null (záměrně prázdné)</span></code></pre></div>
+              <p style="font-size: 0.82rem; color: var(--text-secondary);">
+                Rozdíl: <code>undefined</code> znamená „zapomněl jsem tam něco dát“, kdežto <code>null</code> znamená „záměrně jsem krabici vyprázdnil“.
+              </p>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Template Literals (Zpětné apostrofy)</span>
+              <p style="font-size: 0.85rem; margin-top: 0.45rem;">
+                Místo zdlouhavého lepení textu přes <code>+</code> používejte zpětné uvozovky <code>`...`</code> a zápis <code>${...}</code>:
+              </p>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">user</span> = <span class="js-str">"Jana"</span>;
+<span class="js-kw">const</span> <span class="js-var">points</span> = <span class="js-num">85</span>;
+
+<span class="js-comment">// Čisté a přehledné vložení proměnných:</span>
+<span class="js-kw">const</span> <span class="js-var">msg</span> = <span class="js-str">`Hráčka ${user} má ${points} bodů.`</span>;</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 4: Aritmetické operace -->
+      <section class="slide" id="slide-4" data-title="Aritmetické operace">
+        <div class="slide-header">
+          <h2 class="slide-title">Aritmetické operace a past se sčítáním textu</h2>
+          <p class="slide-subtitle">Počítání funguje jako v matematice, pozor ale na operátor <code>+</code> u textových řetězců.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Operátory pro výpočty</span>
+              <div class="code-block" style="font-size: 0.8rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">let</span> <span class="js-var">a</span> = <span class="js-num">10</span>, <span class="js-var">b</span> = <span class="js-num">3</span>;
+<span class="js-var">a</span> + <span class="js-var">b</span>;   <span class="js-comment">// 13 (sčítání)</span>
+<span class="js-var">a</span> - <span class="js-var">b</span>;   <span class="js-comment">// 7  (odčítání)</span>
+<span class="js-var">a</span> * <span class="js-var">b</span>;   <span class="js-comment">// 30 (násobení)</span>
+<span class="js-var">a</span> / <span class="js-var">b</span>;   <span class="js-comment">// 3.333... (dělení)</span>
+<span class="js-var">a</span> % <span class="js-var">b</span>;   <span class="js-comment">// 1  (zbytek po dělení - modulo)</span>
+<span class="js-num">2</span> ** <span class="js-num">3</span>;  <span class="js-comment">// 8  (mocnina)</span>
+
+<span class="js-var">a</span> += <span class="js-num">5</span>;  <span class="js-comment">// zkrácený zápis: a = a + 5</span>
+<span class="js-var">a</span>++;     <span class="js-comment">// zvýšení o 1</span></code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">Klasická JS past: Text + Číslo</span>
+              <div class="code-block" style="font-size: 0.8rem; margin: 0.5rem 0;"><pre><code><span class="js-str">"5"</span> + <span class="js-num">2</span>   <span class="js-comment">// "52" (spojí texty!)</span>
+<span class="js-str">"5"</span> - <span class="js-num">2</span>   <span class="js-comment">// 3   (odčítání převede na číslo)</span>
+
+<span class="js-comment">// Správný převod vstupu z HTML na číslo:</span>
+<span class="js-kw">const</span> <span class="js-var">inputVal</span> = <span class="js-str">"42"</span>;
+<span class="js-kw">const</span> <span class="js-var">num</span> = <span class="js-fn">Number</span>(<span class="js-var">inputVal</span>); <span class="js-comment">// 42</span></code></pre></div>
+              <div class="callout-box callout-info">
+                <strong>Tip z praxe:</strong> Hodnota z formulářového políčka <code>&lt;input&gt;</code> je vždy <code>string</code>. Než s ní začnete sčítat, převeďte ji přes <code>Number(...)</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 5: Porovnávání a logické operace -->
+      <section class="slide" id="slide-5" data-title="Porovnávání a logické operace">
+        <div class="slide-header">
+          <h2 class="slide-title">Porovnávání (<code>===</code>) a logické operátory</h2>
+          <p class="slide-subtitle">Logika rozhoduje, zda se podmínka splní. Vždy používejte trojité rovnítko <code>===</code>.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Porovnání hodnot</span>
+              <div class="code-block" style="font-size: 0.8rem; margin: 0.5rem 0;"><pre><code><span class="js-num">5</span> === <span class="js-num">5</span>    <span class="js-comment">// true  (stejná hodnota i typ)</span>
+<span class="js-num">5</span> === <span class="js-str">"5"</span>  <span class="js-comment">// false (číslo !== text)</span>
+<span class="js-num">5</span> !== <span class="js-str">"5"</span>  <span class="js-comment">// true  (nerovná se)</span>
+<span class="js-num">10</span> &gt; <span class="js-num">3</span>     <span class="js-comment">// true  (&gt;, &lt;, &gt;=, &lt;=)</span></code></pre></div>
+              <p style="font-size: 0.83rem;">
+                Dvojité <code>==</code> se snaží typy hádat a převádět za vás, což vede k podivným chybám (např. <code>0 == ""</code> je <code>true</code>).
+              </p>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Logické operátory (&amp;&amp;, ||, !)</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li><strong><code>&amp;&amp;</code> (A zároveň / AND):</strong> Musí platit obě podmínky.<br><code>hasTicket &amp;&amp; age &gt;= 15</code></li>
+                <li><strong><code>||</code> (Nebo / OR):</strong> Stačí, když platí alespoň jedna.<br><code>isAdmin || isModerator</code></li>
+                <li><strong><code>!</code> (Negace / NOT):</strong> Obrátí pravdu na nepravdu a naopak.<br><code>!isBanned</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 6: Podmínky -->
+      <section class="slide" id="slide-6" data-title="Podmínky a větvení">
+        <div class="slide-header">
+          <h2 class="slide-title">Podmínky: <code>if / else</code>, <code>switch</code> a ternární operátor</h2>
+          <p class="slide-subtitle">Program se na křižovatce rozhodne, kterou větev kódu vykoná.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Klasické větvení if / else if / else</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">battery</span> = <span class="js-num">15</span>;
+
+<span class="js-kw">if</span> (<span class="js-var">battery</span> &gt; <span class="js-num">50</span>) {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Baterie OK"</span>);
+} <span class="js-kw">else if</span> (<span class="js-var">battery</span> &gt; <span class="js-num">20</span>) {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Dochází energie"</span>);
+} <span class="js-kw">else</span> {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Připojte nabíječku!"</span>);
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Ternární operátor &amp; switch</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-comment">// Zkrácený zápis pro 2 možnosti (podmínka ? ano : ne)</span>
+<span class="js-kw">const</span> <span class="js-var">statusText</span> = <span class="js-var">isOnline</span> ? <span class="js-str">"Online"</span> : <span class="js-str">"Offline"</span>;
+
+<span class="js-comment">// switch pro výběr z pevných hodnot</span>
+<span class="js-kw">switch</span> (<span class="js-var">role</span>) {
+  <span class="js-kw">case</span> <span class="js-str">"admin"</span>: <span class="js-fn">openPanel</span>(); <span class="js-kw">break</span>;
+  <span class="js-kw">default</span>: <span class="js-fn">openHome</span>();
+}</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 7: Pole (Arrays) -->
+      <section class="slide" id="slide-7" data-title="Pole (Arrays)">
+        <div class="slide-header">
+          <h2 class="slide-title">Pole (Arrays): Seznamy dat v jedné proměnné</h2>
+          <p class="slide-subtitle">Představte si šanon s přihrádkami očíslovanými od 0. Ideální pro košík, hráče nebo seznam úkolů.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Vytvoření a základní práce</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">games</span> = [<span class="js-str">"Minecraft"</span>, <span class="js-str">"CS2"</span>, <span class="js-str">"Valorant"</span>];
+
+<span class="js-var">games</span>[<span class="js-num">0</span>];        <span class="js-comment">// "Minecraft" (indexuje se od 0!)</span>
+<span class="js-var">games</span>.<span class="js-var">length</span>;    <span class="js-comment">// 3 (počet položek)</span>
+
+<span class="js-var">games</span>.<span class="js-fn">push</span>(<span class="js-str">"GTA"</span>); <span class="js-comment">// přidá na konec</span>
+<span class="js-var">games</span>.<span class="js-fn">pop</span>();       <span class="js-comment">// odebere poslední</span>
+<span class="js-var">games</span>.<span class="js-fn">includes</span>(<span class="js-str">"CS2"</span>); <span class="js-comment">// true</span></code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #a855f7; color: #c084fc;">Proč <code>const</code> u pole dovolí <code>push()</code>?</span>
+              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <code>const</code> hlídá, abyste do proměnné nepřiřadili úplně jiné pole (<code>games = []</code> vyhodí chybu). Ale obsah uvnitř šanonu (přidání nebo změna položky) upravovat můžete.
+              </p>
+              <div class="callout-box callout-info">
+                <strong>Častá chyba:</strong> Poslední prvek pole má index <code>pole.length - 1</code>, ne <code>pole.length</code>!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 8: Cykly -->
+      <section class="slide" id="slide-8" data-title="Cykly">
+        <div class="slide-header">
+          <h2 class="slide-title">Cykly: Jak nepsat ten samý kód stokrát</h2>
+          <p class="slide-subtitle">Když potřebujete projít 500 položek v e-shopu nebo odpočítat start hry, použijete cyklus.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-3-col">
+            <div class="content-card">
+              <span class="badge badge-accent">1. Klasický <code>for</code></span>
+              <p style="font-size: 0.82rem; margin-top: 0.4rem;">Když znáte přesný počet opakování:</p>
+              <div class="code-block" style="font-size: 0.75rem; margin: 0.4rem 0;"><pre><code><span class="js-kw">for</span> (<span class="js-kw">let</span> <span class="js-var">i</span> = <span class="js-num">1</span>; <span class="js-var">i</span> &lt;= <span class="js-num">5</span>; <span class="js-var">i</span>++) {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-var">i</span>);
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">2. Moderní <code>for...of</code></span>
+              <p style="font-size: 0.82rem; margin-top: 0.4rem;">Nejčistší způsob pro průchod celým polem:</p>
+              <div class="code-block" style="font-size: 0.75rem; margin: 0.4rem 0;"><pre><code><span class="js-kw">for</span> (<span class="js-kw">const</span> <span class="js-var">game</span> <span class="js-kw">of</span> <span class="js-var">games</span>) {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-var">game</span>);
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">3. Cyklus <code>while</code></span>
+              <p style="font-size: 0.82rem; margin-top: 0.4rem;">Běží, dokud platí podmínka (pozor na nekonečnou smyčku!):</p>
+              <div class="code-block" style="font-size: 0.75rem; margin: 0.4rem 0;"><pre><code><span class="js-kw">let</span> <span class="js-var">hp</span> = <span class="js-num">3</span>;
+<span class="js-kw">while</span> (<span class="js-var">hp</span> &gt; <span class="js-num">0</span>) {
+  <span class="js-var">hp</span>--;
+}</code></pre></div>
+            </div>
+          </div>
+
+          <div class="callout-box callout-info" style="margin-top: 1rem;">
+            <strong>Řízení běhu cyklu:</strong> Příkaz <code>break;</code> cyklus okamžitě ukončí (např. když najdete hledaného uživatele). Příkaz <code>continue;</code> přeskočí jen aktuální krok a pokračuje dalším.
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 9: Funkce -->
+      <section class="slide" id="slide-9" data-title="Funkce a šipkové funkce">
+        <div class="slide-header">
+          <h2 class="slide-title">Funkce: Znovupoužitelné recepty v kódu</h2>
+          <p class="slide-subtitle">Funkce vezme vstupní suroviny (parametry), provede výpočet a vrátí výsledek pomocí <code>return</code>.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Klasická deklarace funkce</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">function</span> <span class="js-fn">calculateDiscount</span>(<span class="js-var">price</span>, <span class="js-var">percent</span>) {
+  <span class="js-kw">const</span> <span class="js-var">discount</span> = (<span class="js-var">price</span> * <span class="js-var">percent</span>) / <span class="js-num">100</span>;
+  <span class="js-kw">return</span> <span class="js-var">price</span> - <span class="js-var">discount</span>;
+}
+
+<span class="js-kw">const</span> <span class="js-var">finalPrice</span> = <span class="js-fn">calculateDiscount</span>(<span class="js-num">1000</span>, <span class="js-num">20</span>); <span class="js-comment">// 800</span></code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #a855f7; color: #c084fc;">Moderní šipková funkce (Arrow Function)</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-comment">// Kratší zápis velmi oblíbený v moderním JS:</span>
+<span class="js-kw">const</span> <span class="js-fn">addTax</span> = (<span class="js-var">price</span>) =&gt; <span class="js-var">price</span> * <span class="js-num">1.21</span>;
+
+<span class="js-comment">// Více řádků vyžaduje složené závorky a return:</span>
+<span class="js-kw">const</span> <span class="js-fn">greetUser</span> = (<span class="js-var">name</span>) =&gt; {
+  <span class="js-kw">return</span> <span class="js-str">`Vítej, ${name}!`</span>;
+};</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 10: Vstup a výstup -->
+      <section class="slide" id="slide-10" data-title="Vstup a výstup">
+        <div class="slide-header">
+          <h2 class="slide-title">Vstup a výstup: Jak si program povídá s uživatelem</h2>
+          <p class="slide-subtitle">Od rychlých výukových dialogů až po moderní formuláře přímo ve stránce.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge">Rychlé dialogy prohlížeče (výuka / ladění)</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-comment">// Výstup do vyskakovacího okna:</span>
+<span class="js-fn">alert</span>(<span class="js-str">"Uloženo!"</span>);
+
+<span class="js-comment">// Vstup textu od uživatele (vrací string nebo null):</span>
+<span class="js-kw">const</span> <span class="js-var">name</span> = <span class="js-fn">prompt</span>(<span class="js-str">"Jak se jmenuješ?"</span>);
+
+<span class="js-comment">// Potvrzení Ano / Ne (vrací true / false):</span>
+<span class="js-kw">const</span> <span class="js-var">isSure</span> = <span class="js-fn">confirm</span>(<span class="js-str">"Opravdu smazat?"</span>);</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge badge-accent">Profesionální web (DOM + Konzole)</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.55rem;">
+                <li><strong>Pro vývojáře:</strong> <code>console.log()</code> – neblokuje uživatele.</li>
+                <li><strong>Pro uživatele (vstup):</strong> HTML prvky <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, tlačítka.</li>
+                <li><strong>Pro uživatele (výstup):</strong> Změna textu prvků na stránce (<code>element.textContent = "..."</code>) – podrobně v příští kapitole 042!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 11: Interaktivní JS Laboratoř -->
+      <section class="slide" id="slide-11" data-title="JS Laboratoř porovnávání a cyklů">
+        <div class="slide-header">
+          <h2 class="slide-title">Interaktivní laboratoř: <code>==</code> vs. <code>===</code> a řízení toku</h2>
+          <p class="slide-subtitle">Otestujte si záludné dvojice a vyzkoušejte, jak podmínka a cyklus reagují na vaše vstupy.</p>
+        </div>
+        <div class="slide-content">
+          <div class="lab-grid">
+            <div class="content-card">
+              <span class="badge badge-accent">1. Porovnávač == vs. ===</span>
+              <div class="pair-btn-list">
+                <button type="button" class="pair-btn active" data-pair="5_str5">5 vs "5"</button>
+                <button type="button" class="pair-btn" data-pair="0_false">0 vs false</button>
+                <button type="button" class="pair-btn" data-pair="null_undef">null vs undefined</button>
+                <button type="button" class="pair-btn" data-pair="empty_0">"" vs 0</button>
+                <button type="button" class="pair-btn" data-pair="5_5">5 vs 5</button>
+                <button type="button" class="pair-btn" data-pair="1_true">1 vs true</button>
+              </div>
+
+              <div class="compare-result-grid">
+                <div class="compare-box">
+                  <div style="font-size:0.75rem;color:var(--text-secondary);">Volné (<code>==</code>)</div>
+                  <div class="compare-val val-true" id="looseResult">true</div>
+                </div>
+                <div class="compare-box">
+                  <div style="font-size:0.75rem;color:var(--text-secondary);">Striktní (<code>===</code>)</div>
+                  <div class="compare-val val-false" id="strictResult">false</div>
+                </div>
+              </div>
+              <p id="compareExplain" style="font-size:0.8rem;color:var(--text-secondary);margin-top:0.65rem;">
+                Operátor == převede text "5" na číslo 5, takže vrátí true. Operátor === kontroluje i datový typ (number !== string), proto vrátí false.
+              </p>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">2. Simulátor podmínky a cyklu</span>
+              <div class="control-row">
+                <label for="simAge">Věk uživatele (<code>age</code>):</label>
+                <input type="number" id="simAge" class="lab-input" value="16" min="0" max="99">
+              </div>
+              <div class="control-row">
+                <label for="simVip">VIP vstupenka (<code>isVip</code>):</label>
+                <input type="checkbox" id="simVip" style="width:18px;height:18px;">
+              </div>
+              <div class="control-row">
+                <label for="simLoopCount">Počet opakování cyklu (1–6):</label>
+                <input type="number" id="simLoopCount" class="lab-input" value="3" min="1" max="6">
+              </div>
+              <div class="lab-output" id="simSyntaxOutput"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 12: Shrnutí a opakovací otázky -->
+      <section class="slide" id="slide-12" data-title="Shrnutí a opakovací otázky">
+        <div class="slide-header">
+          <h2 class="slide-title">Shrnutí &amp; opakovací otázky</h2>
+          <p class="slide-subtitle">Ověřte si klíčové návyky čistého a bezpečného JavaScriptu.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">01.</span>
+                <span>Kdy použít <code>const</code> a kdy <code>let</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                <code>const</code> používejte jako výchozí volbu pro všechno, co se nebude znovu přiřazovat. <code>let</code> použijte jen tehdy, když se hodnota v proměnné během programu mění (např. skóre nebo počítadlo).
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">02.</span>
+                <span>Jaký výsledek dá výraz <code>"10" + 5</code> a proč?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Výsledek je text <code>"105"</code>. Pokud je alespoň jedna strana operátoru <code>+</code> text (string), JavaScript oba údaje spojí jako text místo matematického sčítání.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">03.</span>
+                <span>Proč je lepší porovnávat pomocí <code>===</code> místo <code>==</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                <code>===</code> kontroluje nejen hodnotu, ale i datový typ (nepřevádí automaticky texty na čísla ani nuly na <code>false</code>), čímž předchází skrytým logickým chybám.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">04.</span>
+                <span>Jaký je rozdíl mezi <code>console.log()</code> a <code>return</code> uvnitř funkce?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                <code>console.log()</code> pouze vypíše zprávu pro programátora do konzole, ale funkce nic nevrátí. <code>return</code> předá vypočítanou hodnotu zpět do kódu, aby se s ní dalo dál pracovat.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="controls-bar" aria-label="Ovládání prezentace">
+      <a href="../040-Uvod-do-JavaScriptu/index.html" class="control-btn" id="prevLessonBtn" title="Předchozí téma: 040 Úvod do JavaScriptu (Ctrl+Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+      </a>
+      <a href="../index.html" class="control-btn" id="moduleBtn" title="Katalog předmětu WEB">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      </a>
+      <a href="../042-DOM-manipulace/index.html" class="control-btn" id="nextLessonBtn" title="Další téma: 042 Práce s DOMem (Ctrl+Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+      </a>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="prevSlideBtn" title="Předchozí snímek (Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="slide-counter" id="slideCounter" title="Otevřít osnovu snímků">1 / 12</span>
+      <button class="control-btn btn-nav-primary" id="nextSlideBtn" title="Další snímek (Mezerník / Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="tocToggleBtn" title="Osnova tématu (M/O)">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </button>
+      <button class="control-btn" id="fullscreenBtn" title="Celá obrazovka (F)">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+      <button class="control-btn" id="helpToggleBtn" title="Klávesové zkratky (?)">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="8" y1="16" x2="16" y2="16"></line></svg>
+      </button>
+    </nav>
+
+    <aside class="toc-overlay" id="tocOverlay" aria-hidden="true">
+      <div class="toc-drawer">
+        <div class="toc-header">
+          <h3 class="toc-title">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            Osnova: Základní syntaxe JS
+          </h3>
+          <button class="toc-close" id="tocCloseBtn" title="Zavřít osnovu">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="../../assets/js/presentation-core.js"></script>
+  <script src="syntax-playground.js"></script>
+</body>
+
+</html>

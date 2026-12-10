@@ -1,6 +1,7 @@
 ---
+trigger: glob
 description: Závazná pravidla a standardy pro tvorbu webových výukových prezentací v projektu sps_vyukove_materialy
-globs: ["**/*.html", "**/assets/**"]
+globs: "**/*.html, **/assets/**"
 ---
 
 # Pravidla pro tvorbu výukových prezentací (SPŠ)

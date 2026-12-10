@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Téma 044: OOP v JavaScriptu | WEB • SPŠ</title>
+  <meta name="description" content="Výuková prezentace SPŠ: Objektově orientované programování v JavaScriptu – třídy, konstruktor, atributy, metody, #private, get/set, static, dědičnost, abstrakce a polymorfismus.">
+
+  <link rel="stylesheet" href="../../assets/css/presentation-core.css">
+  <link rel="stylesheet" href="../../assets/css/syntax/web.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-background">
+    <div class="bg-glow-1" style="background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);"></div>
+    <div class="bg-glow-2" style="background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%);"></div>
+    <div class="bg-grid-overlay"></div>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <div class="presentation-container">
+
+    <header class="presentation-header">
+      <div class="header-left">
+        <nav class="breadcrumb-nav" aria-label="Drobečková navigace">
+          <a href="../../index.html" class="breadcrumb-link" title="Centrální rozcestník SPŠ">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Rozcestník SPŠ
+          </a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="../index.html" class="breadcrumb-link" title="Předmět WEB">WEB</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item">044 OOP v JavaScriptu</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="breadcrumbSlide">Snímek 1</span>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <span class="tag tag-exam" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.12);">OOP &bull; ES6 Třídy</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Přepnout motiv (Dark / Light)">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="slide-viewport">
+
+      <!-- SNÍMEK 1: Titulní -->
+      <section class="slide slide--title active" id="slide-1" data-title="OOP v JavaScriptu">
+        <div class="slide-content">
+          <div class="title-badge-group">
+            <span class="badge badge-accent">Předmět WEB &bull; Téma 044</span>
+            <span class="badge">Objektově orientované programování</span>
+            <span class="badge" style="border-color: rgba(249, 115, 22, 0.4); color: #fb923c;">class &bull; #private &bull; extends &bull; static</span>
+          </div>
+          <h1 class="hero-title">OOP v JavaScriptu</h1>
+          <p class="hero-subtitle">
+            Jak v JS stavět čisté a přehledné šablony objektů &bull; Třídy, konstruktor a <code>this</code>, soukromé vlastnosti (<code>#</code>), gettery a settery, statický obsah, dědičnost (<code>extends</code>, <code>super</code>), polymorfismus a simulace abstraktních tříd.
+          </p>
+
+          <div class="summary-grid" style="margin-top: 2rem; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #f97316;"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path></svg>
+                Třídy &amp; Objekty
+              </h4>
+              <p>Výkres (<code>class</code>) a konkrétní vyrobený kus (instance přes <code>new</code>).</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #38bdf8;"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Viditelnost &amp; get/set
+              </h4>
+              <p>Skutečné soukromé atributy <code>#</code> a hlídání platnosti přes settery.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #10b981;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Dědičnost &amp; Static
+              </h4>
+              <p>Předávání vlastností pomocí <code>extends</code>, <code>super()</code> a třídní metody <code>static</code>.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #a855f7;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+                Polymorfismus
+              </h4>
+              <p>Stejné volání metody, různé chování podle typu objektu + abstraktní vzory.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 2: Objektový literál vs Třída -->
+      <section class="slide" id="slide-2" data-title="Objektový literál vs. Třída">
+        <div class="slide-header">
+          <h2 class="slide-title">Objektový literál vs. Třída (<code>class</code>)</h2>
+          <p class="slide-subtitle">Pro jedno nastavení stačí obyčejný objekt <code>{}</code>. Pro desítky hráčů nebo produktů potřebujete tovární výkres – třídu.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge">Objektový literál (1 konkrétní kus)</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">player</span> = {
+  <span class="js-var">name</span>: <span class="js-str">"Alex"</span>,
+  <span class="js-var">hp</span>: <span class="js-num">100</span>,
+  <span class="js-fn">greet</span>() {
+    <span class="js-kw">return</span> <span class="js-str">`Ahoj, jsem ${this.name}`</span>;
+  }
+};</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge badge-accent">Třída (Šablona pro neomezeně instancí)</span>
+              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                Třídy píšeme vždy v <code>PascalCase</code> (velké první písmeno, např. <code>User</code>, <code>OrderItem</code>). Pomocí klíčového slova <code>new</code> z nich pak vyrábíme samostatné <strong>objekty (instance)</strong>.
+              </p>
+              <div class="callout-box callout-info">
+                <strong>Zajímavost:</strong> Pod kapotou používá JavaScript tzv. prototypy – syntaxe <code>class</code> zavedená v ES6 je ale přehledná a podobná Javě či C#.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 3: Anatomie třídy -->
+      <section class="slide" id="slide-3" data-title="Anatomie třídy: constructor, atributy, metody">
+        <div class="slide-header">
+          <h2 class="slide-title">Anatomie třídy: <code>constructor</code>, <code>this</code>, atributy a metody</h2>
+          <p class="slide-subtitle">Konstruktor je vstupní brána, která se spustí automaticky při každém <code>new</code>.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Ukázka třídy Product</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">class</span> <span class="js-fn">Product</span> {
+  <span class="js-fn">constructor</span>(<span class="js-var">title</span>, <span class="js-var">price</span>) {
+    <span class="js-kw">this</span>.<span class="js-var">title</span> = <span class="js-var">title</span>; <span class="js-comment">// atribut</span>
+    <span class="js-kw">this</span>.<span class="js-var">price</span> = <span class="js-var">price</span>;
+  }
+
+  <span class="js-fn">getFormattedPrice</span>() { <span class="js-comment">// metoda</span>
+    <span class="js-kw">return</span> <span class="js-str">`${this.price} Kč`</span>;
+  }
+}
+
+<span class="js-kw">const</span> <span class="js-var">mouse</span> = <span class="js-kw">new</span> <span class="js-fn">Product</span>(<span class="js-str">"Herní myš"</span>, <span class="js-num">890</span>);
+<span class="js-var">mouse</span>.<span class="js-fn">getFormattedPrice</span>(); <span class="js-comment">// "890 Kč"</span></code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Co znamená <code>this</code>?</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                <code>this</code> znamená <strong>„tento konkrétní objekt“</strong>. Když vyrobíte <code>mouse</code> a <code>keyboard</code>, každá instance má vlastní <code>this.title</code> a vlastní <code>this.price</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 4: Viditelnost atributů a metod -->
+      <section class="slide" id="slide-4" data-title="Viditelnost: Veřejné vs. Soukromé (#)">
+        <div class="slide-header">
+          <h2 class="slide-title">Viditelnost atributů a metod: Zapouzdření pomocí <code>#</code></h2>
+          <p class="slide-subtitle">Některá data (třeba zůstatek na účtu nebo PIN) nesmí cizí kód měnit napřímo.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Soukromé prvky začínají znakem <code>#</code></span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">class</span> <span class="js-fn">BankAccount</span> {
+  #<span class="js-var">balance</span> = <span class="js-num">0</span>; <span class="js-comment">// soukromý atribut</span>
+
+  #<span class="js-fn">logTransaction</span>(<span class="js-var">amount</span>) { <span class="js-comment">// soukromá metoda</span>
+    <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">`Pohyb: ${amount} Kč`</span>);
+  }
+
+  <span class="js-fn">deposit</span>(<span class="js-var">amount</span>) {
+    <span class="js-kw">if</span> (<span class="js-var">amount</span> &gt; <span class="js-num">0</span>) {
+      <span class="js-kw">this</span>.#<span class="js-var">balance</span> += <span class="js-var">amount</span>;
+      <span class="js-kw">this</span>.#<span class="js-fn">logTransaction</span>(<span class="js-var">amount</span>);
+    }
+  }
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">Co se stane zvenčí?</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">acc</span> = <span class="js-kw">new</span> <span class="js-fn">BankAccount</span>();
+<span class="js-var">acc</span>.<span class="js-fn">deposit</span>(<span class="js-num">500</span>);  <span class="js-comment">// OK (veřejná metoda)</span>
+<span class="js-var">acc</span>.#<span class="js-var">balance</span> = <span class="js-num">999999</span>; <span class="js-comment">// SyntaxError! Nepustí vás to.</span></code></pre></div>
+              <p style="font-size: 0.83rem; color: var(--text-secondary);">
+                Poznámka: JavaScript nemá klíčová slova <code>public</code> / <code>private</code> / <code>protected</code> jako Java. Vše bez <code>#</code> je veřejné, vše s <code>#</code> je přísně soukromé.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 5: Gettery a Settery -->
+      <section class="slide" id="slide-5" data-title="Gettery a Settery">
+        <div class="slide-header">
+          <h2 class="slide-title">Gettery a Settery (<code>get</code> / <code>set</code>)</h2>
+          <p class="slide-subtitle">Navenek se tváří jako obyčejná vlastnost, ale uvnitř kontrolují platnost dat nebo počítají výsledek.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Ochrana dat při zápisu</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">class</span> <span class="js-fn">Player</span> {
+  #<span class="js-var">hp</span> = <span class="js-num">100</span>;
+
+  <span class="js-kw">get</span> <span class="js-fn">hp</span>() {
+    <span class="js-kw">return</span> <span class="js-kw">this</span>.#<span class="js-var">hp</span>;
+  }
+
+  <span class="js-kw">set</span> <span class="js-fn">hp</span>(<span class="js-var">value</span>) {
+    <span class="js-kw">if</span> (<span class="js-var">value</span> &lt; <span class="js-num">0</span>) <span class="js-kw">throw new</span> <span class="js-fn">Error</span>(<span class="js-str">"HP nesmí být záporné!"</span>);
+    <span class="js-kw">this</span>.#<span class="js-var">hp</span> = <span class="js-var">value</span>;
+  }
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Použití bez závorek</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">hero</span> = <span class="js-kw">new</span> <span class="js-fn">Player</span>();
+<span class="js-var">hero</span>.<span class="js-var">hp</span> = <span class="js-num">80</span>;            <span class="js-comment">// zavolá set hp(80)</span>
+<span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-var">hero</span>.<span class="js-var">hp</span>);   <span class="js-comment">// zavolá get hp() -> 80</span>
+<span class="js-var">hero</span>.<span class="js-var">hp</span> = -<span class="js-num">10</span>;          <span class="js-comment">// vyhodí chybu!</span></code></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 6: Statický obsah -->
+      <section class="slide" id="slide-6" data-title="Statický obsah (static)">
+        <div class="slide-header">
+          <h2 class="slide-title">Statický obsah: Vlastnosti a metody třídy (<code>static</code>)</h2>
+          <p class="slide-subtitle">Statické prvky patří celé továrně (třídě), nikoli jednotlivému vyrobenému kusu (instanci).</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Počítadlo všech instancí a pomocná metoda</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">class</span> <span class="js-fn">User</span> {
+  <span class="js-kw">static</span> <span class="js-var">count</span> = <span class="js-num">0</span>;
+
+  <span class="js-fn">constructor</span>(<span class="js-var">email</span>) {
+    <span class="js-kw">this</span>.<span class="js-var">email</span> = <span class="js-var">email</span>;
+    <span class="js-fn">User</span>.<span class="js-var">count</span>++;
+  }
+
+  <span class="js-kw">static</span> <span class="js-fn">isValidEmail</span>(<span class="js-var">str</span>) {
+    <span class="js-kw">return</span> <span class="js-var">str</span>.<span class="js-fn">includes</span>(<span class="js-str">"@"</span>);
+  }
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Volá se přímo přes název třídy</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-fn">User</span>.<span class="js-fn">isValidEmail</span>(<span class="js-str">"jana@sps.cz"</span>); <span class="js-comment">// true</span>
+<span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-fn">User</span>.<span class="js-var">count</span>);</code></pre></div>
+              <p style="font-size: 0.83rem; color: var(--text-secondary);">
+                Stejně už dávno používáte vestavěný objekt <code>Math.random()</code> nebo <code>Array.isArray()</code> – bez vytváření instance <code>new Math()</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 7: Dědičnost -->
+      <section class="slide" id="slide-7" data-title="Dědičnost: extends a super">
+        <div class="slide-header">
+          <h2 class="slide-title">Dědičnost: <code>extends</code> a <code>super()</code></h2>
+          <p class="slide-subtitle">Proč psát společný kód pro Válečníka a Mága dvakrát, když oba mohou dědit ze třídy Postava?</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Rodič (Base class) &amp; Potomek (Subclass)</span>
+              <div class="code-block" style="font-size: 0.76rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">class</span> <span class="js-fn">Character</span> {
+  <span class="js-fn">constructor</span>(<span class="js-var">name</span>) {
+    <span class="js-kw">this</span>.<span class="js-var">name</span> = <span class="js-var">name</span>;
+  }
+}
+
+<span class="js-kw">class</span> <span class="js-fn">Mage</span> <span class="js-kw">extends</span> <span class="js-fn">Character</span> {
+  <span class="js-fn">constructor</span>(<span class="js-var">name</span>, <span class="js-var">mana</span>) {
+    <span class="js-kw">super</span>(<span class="js-var">name</span>); <span class="js-comment">// MUSÍ být před použitím this!</span>
+    <span class="js-kw">this</span>.<span class="js-var">mana</span> = <span class="js-var">mana</span>;
+  }
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Co dělá <code>super()</code>?</span>
+              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                Zavolá konstruktor rodičovské třídy (<code>Character</code>), aby se správně nastavilo <code>name</code>. Pokud na <code>super()</code> v konstruktoru potomka zapomenete, JavaScript okamžitě vyhodí chybu <code>ReferenceError</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 8: Polymorfismus -->
+      <section class="slide" id="slide-8" data-title="Polymorfismus v praxi">
+        <div class="slide-header">
+          <h2 class="slide-title">Polymorfismus: Stejný příkaz, jiný výsledek</h2>
+          <p class="slide-subtitle">Různé třídy přepíšou (override) stejnou metodu rodiče po svém.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Přepsání metody v potomcích</span>
+              <div class="code-block" style="font-size: 0.76rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">class</span> <span class="js-fn">Warrior</span> <span class="js-kw">extends</span> <span class="js-fn">Character</span> {
+  <span class="js-fn">attack</span>() { <span class="js-kw">return</span> <span class="js-str">"Útok mečem!"</span>; }
+}
+<span class="js-kw">class</span> <span class="js-fn">Mage</span> <span class="js-kw">extends</span> <span class="js-fn">Character</span> {
+  <span class="js-fn">attack</span>() { <span class="js-kw">return</span> <span class="js-str">"Fireball!"</span>; }
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #a855f7; color: #c084fc;">Kouzlo v cyklu</span>
+              <div class="code-block" style="font-size: 0.76rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">party</span> = [<span class="js-kw">new</span> <span class="js-fn">Warrior</span>(<span class="js-str">"A"</span>), <span class="js-kw">new</span> <span class="js-fn">Mage</span>(<span class="js-str">"M"</span>)];
+
+<span class="js-kw">for</span> (<span class="js-kw">const</span> <span class="js-var">hero</span> <span class="js-kw">of</span> <span class="js-var">party</span>) {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-var">hero</span>.<span class="js-fn">attack</span>()); <span class="js-comment">// Každý útočí po svém</span>
+}</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 9: Abstraktní třídy a metody v JS -->
+      <section class="slide" id="slide-9" data-title="Abstraktní třídy a metody v JS">
+        <div class="slide-header">
+          <h2 class="slide-title">Abstraktní třídy a metody v JavaScriptu</h2>
+          <p class="slide-subtitle">JS nemá klíčové slovo <code>abstract</code> jako Java nebo C#, ale tento vzor umí jednoduše vynutit.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Simulace abstraktní třídy pomocí <code>new.target</code></span>
+              <div class="code-block" style="font-size: 0.76rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">class</span> <span class="js-fn">Shape</span> {
+  <span class="js-fn">constructor</span>() {
+    <span class="js-kw">if</span> (<span class="js-kw">new</span>.<span class="js-var">target</span> === <span class="js-fn">Shape</span>) {
+      <span class="js-kw">throw new</span> <span class="js-fn">Error</span>(<span class="js-str">"Nelze vytvořit abstraktní Shape!"</span>);
+    }
+  }
+  <span class="js-fn">getArea</span>() {
+    <span class="js-kw">throw new</span> <span class="js-fn">Error</span>(<span class="js-str">"Potomek musí implementovat getArea()"</span>);
+  }
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Proč to děláme?</span>
+              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                Obecný „Tvar“ (<code>Shape</code>) nebo obecná „Postava“ (<code>Character</code>) nemají samy o sobě smysl – chcete vyrábět jen konkrétní <code>Circle</code> nebo <code>Warrior</code>, ale zároveň chcete zaručit, že každý z nich bude mít metodu <code>getArea()</code> či <code>attack()</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 10: Interaktivní RPG Továrna -->
+      <section class="slide" id="slide-10" data-title="RPG Továrna instancí">
+        <div class="slide-header">
+          <h2 class="slide-title">Interaktivní laboratoř: RPG Továrna instancí</h2>
+          <p class="slide-subtitle">Vyzkoušejte si tvorbu instancí, <code>static</code> počítadlo, ochranu setterem i polymorfismus v akci.</p>
+        </div>
+        <div class="slide-content">
+          <div class="oop-lab">
+            <div class="content-card">
+              <div style="display:flex;gap:0.5rem;">
+                <input type="text" id="oopHeroName" placeholder="Jméno postavy" value="Arthur" style="flex:1;padding:0.4rem 0.6rem;border-radius:6px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);font-size:0.82rem;">
+                <input type="number" id="oopHeroHp" value="100" style="width:75px;padding:0.4rem 0.6rem;border-radius:6px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);font-size:0.82rem;">
+              </div>
+
+              <div class="oop-btn-row">
+                <button type="button" class="oop-btn oop-btn-primary" id="btnCreateWarrior">+ new Warrior()</button>
+                <button type="button" class="oop-btn oop-btn-primary" id="btnCreateMage">+ new Mage()</button>
+                <button type="button" class="oop-btn" id="btnAttackAll">Spustit party.attack()</button>
+                <button type="button" class="oop-btn" id="btnTestBadHp">Test setteru: hp = -50</button>
+              </div>
+
+              <div style="margin-top:0.75rem;font-size:0.78rem;color:#38bdf8;font-family:monospace;" id="oopStaticCount">
+                Character.totalCreated = 0
+              </div>
+              <div class="hero-roster" id="oopRoster"></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge badge-accent">Výstup OOP enginu</span>
+              <div class="oop-console" id="oopConsole" style="margin-top:0.55rem;">
+                <div style="color:#94a3b8;">Vytvořte postavy vlevo a sledujte chování tříd...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 11: Časté chyby v JS OOP -->
+      <section class="slide" id="slide-11" data-title="Časté chyby v JS OOP">
+        <div class="slide-header">
+          <h2 class="slide-title">Časté chyby při psaní tříd v JavaScriptu</h2>
+          <p class="slide-subtitle">Na co si dát pozor u <code>new</code>, <code>super()</code> a kontextu <code>this</code>.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-3-col">
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">1. Zapomenuté <code>new</code></span>
+              <p style="font-size: 0.84rem; margin-top: 0.45rem;">
+                Zavolání <code>User("Jan")</code> bez <code>new</code> vyhodí <code>TypeError: Class constructor cannot be invoked without 'new'</code>.
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">2. <code>this</code> před <code>super()</code></span>
+              <p style="font-size: 0.84rem; margin-top: 0.45rem;">
+                V konstruktoru potomka musíte vždy nejprve zavolat <code>super(...)</code> a až poté nastavovat <code>this.neco = ...</code>.
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">3. Ztráta <code>this</code> v události</span>
+              <p style="font-size: 0.84rem; margin-top: 0.45rem;">
+                Když předáte <code>btn.addEventListener("click", hero.attack)</code>, <code>this</code> se ztratí. Použijte šipkovou funkci: <code>() =&gt; hero.attack()</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 12: Shrnutí a opakovací otázky -->
+      <section class="slide" id="slide-12" data-title="Shrnutí a opakovací otázky">
+        <div class="slide-header">
+          <h2 class="slide-title">Shrnutí &amp; opakovací otázky</h2>
+          <p class="slide-subtitle">Ověřte si znalost objektově orientovaného programování v JavaScriptu.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">01.</span>
+                <span>Jak v JS třídě označíte atribut nebo metodu jako soukromou (private)?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Pomocí znaku mřížky <code>#</code> na začátku názvu (např. <code>#balance</code> nebo <code>#validate()</code>). Zvenčí třídy pak není přístupná.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">02.</span>
+                <span>K čemu slouží <code>static</code> metoda a jak ji zavoláte?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Patří přímo třídě jako celku, nikoli jednotlivým instancím. Volá se přes název třídy, např. <code>User.isValidEmail(...)</code>, aniž byste museli vytvářet objekt přes <code>new</code>.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">03.</span>
+                <span>Proč se při dědičnosti v konstruktoru potomka volá <code>super()</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Spustí konstruktor rodičovské třídy, aby se inicializovaly zděděné vlastnosti a vytvořilo se <code>this</code>.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">04.</span>
+                <span>Jak v JavaScriptu zabráníte přímému vytvoření instance z abstraktní třídy?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Protože JS nemá klíčové slovo <code>abstract</code>, zkontrolujete v konstruktoru <code>if (new.target === BaseClass)</code> a vyhodíte chybu <code>throw new Error(...)</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="controls-bar" aria-label="Ovládání prezentace">
+      <a href="../043-Udalosti-v-JS/index.html" class="control-btn" id="prevLessonBtn" title="Předchozí téma: 043 Události v JS (Ctrl+Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+      </a>
+      <a href="../index.html" class="control-btn" id="moduleBtn" title="Katalog předmětu WEB">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      </a>
+      <a href="../045-Prace-s-daty-JSON-XML/index.html" class="control-btn" id="nextLessonBtn" title="Další téma: 045 Práce s daty (Ctrl+Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+      </a>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="prevSlideBtn" title="Předchozí snímek (Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="slide-counter" id="slideCounter" title="Otevřít osnovu snímků">1 / 12</span>
+      <button class="control-btn btn-nav-primary" id="nextSlideBtn" title="Další snímek (Mezerník / Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="tocToggleBtn" title="Osnova tématu (M/O)">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </button>
+      <button class="control-btn" id="fullscreenBtn" title="Celá obrazovka (F)">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+      <button class="control-btn" id="helpToggleBtn" title="Klávesové zkratky (?)">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="8" y1="16" x2="16" y2="16"></line></svg>
+      </button>
+    </nav>
+
+    <aside class="toc-overlay" id="tocOverlay" aria-hidden="true">
+      <div class="toc-drawer">
+        <div class="toc-header">
+          <h3 class="toc-title">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            Osnova: OOP v JavaScriptu
+          </h3>
+          <button class="toc-close" id="tocCloseBtn" title="Zavřít osnovu">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="../../assets/js/presentation-core.js"></script>
+  <script src="oop-playground.js"></script>
+</body>
+
+</html>

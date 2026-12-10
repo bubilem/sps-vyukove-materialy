@@ -1,0 +1,173 @@
+/* ==========================================================================
+   SPŠ Webové technologie - Téma 042: Práce s DOMem
+   ========================================================================== */
+
+:root {
+  --accent: #f97316;
+  --accent-glow: rgba(249, 115, 22, 0.25);
+}
+
+.grid-2-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.3rem;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .grid-2-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.slide-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.35rem !important;
+  margin-bottom: 1.1rem !important;
+  padding-bottom: 0.65rem !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  width: 100% !important;
+}
+
+.slide-title {
+  font-size: 1.8rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+
+.slide-subtitle {
+  font-size: 0.94rem !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+.callout-box {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-top: 0.6rem;
+}
+
+.callout-info {
+  background: rgba(56, 189, 248, 0.1);
+  border-left: 3px solid #38bdf8;
+}
+
+.callout-success {
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 3px solid #10b981;
+}
+
+.callout-warn {
+  background: rgba(244, 63, 94, 0.1);
+  border-left: 3px solid #f43f5e;
+}
+
+/* DOM Strom diagram */
+.dom-tree-box {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  background: #090d16;
+  color: #e2e8f0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] .dom-tree-box {
+  background: #0f172a;
+}
+
+/* Live DOM Builder */
+.dom-lab {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .dom-lab {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dom-preview-card {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: all 0.25s ease;
+}
+
+.dom-preview-card.is-highlighted {
+  border-color: #f97316;
+  box-shadow: 0 0 22px rgba(249, 115, 22, 0.25);
+  background: rgba(249, 115, 22, 0.08);
+}
+
+.dom-preview-card.is-compact {
+  border-radius: 24px;
+  border-style: dashed;
+}
+
+.dom-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.dom-task-item {
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.12);
+  font-size: 0.84rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dom-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.dom-action-btn {
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.dom-action-btn:hover {
+  border-color: var(--accent);
+}
+
+.dom-code-log {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: #090d16;
+  color: #34d399;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

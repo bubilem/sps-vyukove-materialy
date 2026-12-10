@@ -1,0 +1,138 @@
+/* ==========================================================================
+   SPŠ Webové technologie - Téma 043: Události v JavaScriptu
+   ========================================================================== */
+
+:root {
+  --accent: #f97316;
+  --accent-glow: rgba(249, 115, 22, 0.25);
+}
+
+.grid-2-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.3rem;
+  width: 100%;
+}
+
+.grid-3-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .grid-2-col,
+  .grid-3-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.slide-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.35rem !important;
+  margin-bottom: 1.1rem !important;
+  padding-bottom: 0.65rem !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  width: 100% !important;
+}
+
+.slide-title {
+  font-size: 1.8rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+
+.slide-subtitle {
+  font-size: 0.94rem !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+.callout-box {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-top: 0.6rem;
+}
+
+.callout-info {
+  background: rgba(56, 189, 248, 0.1);
+  border-left: 3px solid #38bdf8;
+}
+
+.callout-success {
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 3px solid #10b981;
+}
+
+.callout-warn {
+  background: rgba(244, 63, 94, 0.1);
+  border-left: 3px solid #f43f5e;
+}
+
+/* Event Bubbling Sandbox */
+.events-lab {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .events-lab {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bubble-outer {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+  cursor: pointer;
+}
+
+.bubble-middle {
+  margin-top: 0.65rem;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 2px solid #a855f7;
+  background: rgba(168, 85, 247, 0.1);
+  cursor: pointer;
+}
+
+.bubble-btn {
+  margin-top: 0.65rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  border: 2px solid #f97316;
+  background: rgba(249, 115, 22, 0.2);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.event-log-box {
+  background: #090d16;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  min-height: 185px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+[data-theme="light"] .event-log-box {
+  background: #0f172a;
+}

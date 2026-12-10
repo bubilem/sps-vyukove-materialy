@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Téma 040: Úvod do JavaScriptu | WEB • SPŠ</title>
+  <meta name="description" content="Výuková prezentace SPŠ: Úvod do JavaScriptu – historie, ECMAScript, prohlížeč vs. Node.js, DevTools konzole a základní principy jazyka.">
+
+  <link rel="stylesheet" href="../../assets/css/presentation-core.css">
+  <link rel="stylesheet" href="../../assets/css/syntax/web.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-background">
+    <div class="bg-glow-1" style="background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);"></div>
+    <div class="bg-glow-2" style="background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%);"></div>
+    <div class="bg-grid-overlay"></div>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <div class="presentation-container">
+
+    <header class="presentation-header">
+      <div class="header-left">
+        <nav class="breadcrumb-nav" aria-label="Drobečková navigace">
+          <a href="../../index.html" class="breadcrumb-link" title="Centrální rozcestník SPŠ">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Rozcestník SPŠ
+          </a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="../index.html" class="breadcrumb-link" title="Předmět WEB: Webové technologie">WEB</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item">040 Úvod do JavaScriptu</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="breadcrumbSlide">Snímek 1</span>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <span class="tag tag-exam" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.12);">JavaScript &bull; Základy</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Přepnout motiv (Dark / Light)">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="slide-viewport">
+
+      <!-- SNÍMEK 1: Titulní -->
+      <section class="slide slide--title active" id="slide-1" data-title="Úvod do JavaScriptu">
+        <div class="slide-content">
+          <div class="title-badge-group">
+            <span class="badge badge-accent">Předmět WEB &bull; Téma 040</span>
+            <span class="badge">Programování webu</span>
+            <span class="badge" style="border-color: rgba(249, 115, 22, 0.4); color: #fb923c;">ECMAScript &bull; Browser &amp; Node.js</span>
+          </div>
+          <h1 class="hero-title">Úvod do JavaScriptu</h1>
+          <p class="hero-subtitle">
+            Jak rozhýbat statickou stránku &bull; Co je JavaScript, proč vznikl za pouhých 10 dní, kde všude dnes běží (prohlížeč i serverový Node.js), jak skript správně připojit k HTML a jak si hrát s kódem přímo v konzoli prohlížeče.
+          </p>
+
+          <div class="summary-grid" style="margin-top: 2rem; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #f97316;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                Elektřina webu
+              </h4>
+              <p>HTML je kostra, CSS je vzhled a JavaScript dává stránce logiku, reakce a život.</p>
+            </div>
+
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #38bdf8;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Historie &amp; ES6+
+              </h4>
+              <p>Od jednoduchého skriptíku z roku 1995 až po moderní standard ECMAScript.</p>
+            </div>
+
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #10b981;"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                Browser i Node.js
+              </h4>
+              <p>Jeden jazyk pro tlačítka v prohlížeči i pro servery, roboty a nástroje v terminálu.</p>
+            </div>
+
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #a855f7;"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                DevTools Konzole
+              </h4>
+              <p>Okamžitá laboratoř přímo v prohlížeči (F12) pro zkoušení kódu a hledání chyb.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 2: Co je JavaScript -->
+      <section class="slide" id="slide-2" data-title="Co je JavaScript">
+        <div class="slide-header">
+          <h2 class="slide-title">Co je JavaScript a jaký problém řeší?</h2>
+          <p class="slide-subtitle">Bez JavaScriptu je webová stránka jen digitální plakát – hezká, ale neumí reagovat.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-3-col">
+            <div class="content-card">
+              <span class="badge">1. Vrstva: HTML</span>
+              <h3 style="margin-top: 0.5rem;">Kostra domu</h3>
+              <p style="font-size: 0.86rem;">Říká, <strong>co</strong> na stránce je: nadpisy, odstavce, tlačítka, obrázky, formuláře.</p>
+            </div>
+            <div class="content-card">
+              <span class="badge">2. Vrstva: CSS</span>
+              <h3 style="margin-top: 0.5rem;">Fasáda a design</h3>
+              <p style="font-size: 0.86rem;">Říká, <strong>jak</strong> to vypadá: barvy, písma, rozložení do mřížky a plynulé animace.</p>
+            </div>
+            <div class="content-card" style="border-color: rgba(249, 115, 22, 0.45);">
+              <span class="badge badge-accent">3. Vrstva: JavaScript</span>
+              <h3 style="margin-top: 0.5rem;">Elektřina a mozek</h3>
+              <p style="font-size: 0.86rem;">Říká, <strong>co se stane</strong>: výpočet ceny v košíku, kontrola hesla, načtení nových zpráv bez obnovení stránky.</p>
+            </div>
+          </div>
+
+          <div class="callout-box callout-info" style="margin-top: 1.25rem;">
+            <strong>Představte si to na hře nebo e-shopu:</strong> HTML nakreslí tlačítko „Koupit“ a CSS mu dá oranžovou barvu. Ale až JavaScript způsobí, že po kliknutí se přičte položka do košíku, spočítá se sleva a zobrazí se potvrzení.
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 3: Historie a ECMAScript -->
+      <section class="slide" id="slide-3" data-title="Historie a standard ECMAScript">
+        <div class="slide-header">
+          <h2 class="slide-title">Krátká historie: Od 10denního prototypu ke světovému standardu</h2>
+          <p class="slide-subtitle">Proč se jazyk jmenuje JavaScript, i když s Javou nemá skoro nic společného.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="timeline-list">
+              <div class="timeline-item">
+                <span class="timeline-year">1995</span>
+                <div>
+                  <strong>Brendan Eich (Netscape):</strong> Vytvořil první verzi jazyka za 10 dní, aby se na webech daly kontrolovat formuláře. Původní názvy byly <em>Mocha</em> a <em>LiveScript</em>.
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-year">1997</span>
+                <div>
+                  <strong>Standard ECMAScript (ES):</strong> Aby si každý prohlížeč nepsal vlastní pravidla, vznikl oficiální standard pod organizací ECMA.
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-year">2009</span>
+                <div>
+                  <strong>Vznik Node.js:</strong> Ryan Dahl vzal rychlý JS engine V8 z Chromu a umožnil spouštět JavaScript i mimo prohlížeč – na serverech.
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-year">2015+</span>
+                <div>
+                  <strong>Revoluce ES6 (ES2015):</strong> Přibyly moderní prvky (<code>let</code>, <code>const</code>, <code>class</code>, šipkové funkce), které používáme dodnes.
+                </div>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">Pozor na nejčastější záměnu!</span>
+              <h3 style="margin-top: 0.6rem;">Java != JavaScript</h3>
+              <p style="font-size: 0.88rem; line-height: 1.6;">
+                V roce 1995 byla extrémně populární <strong>Java</strong>. Marketing Netscapu proto přejmenoval LiveScript na JavaScript, aby se svezl na její slávě.
+              </p>
+              <div class="callout-box callout-warn">
+                <strong>Přirovnání:</strong> Java a JavaScript jsou si podobné asi jako <strong>auto a autodráha</strong> (nebo koberec a kobercová páska). Mají podobný začátek názvu a pár společných závorek, ale jsou to dva úplně odlišné jazyky.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 4: Kde všude se JS používá -->
+      <section class="slide" id="slide-4" data-title="Kde všude se JS používá">
+        <div class="slide-header">
+          <h2 class="slide-title">Kde všude dnes JavaScript potkáte?</h2>
+          <p class="slide-subtitle">Dávno neplatí, že JavaScript umí jen vyskakovat otravná okna na webu.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">1. Frontend (Prohlížeč)</span>
+              <h3 style="margin-top: 0.5rem;">Webové stránky a aplikace</h3>
+              <ul class="styled-list" style="font-size: 0.86rem;">
+                <li>Interaktivní menu, modální okna, validace formulářů.</li>
+                <li>Komplexní webové aplikace (YouTube, Mapy, Figma, Discord web).</li>
+                <li>2D/3D grafika a prohlížečové hry (Canvas, WebGL).</li>
+              </ul>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">2. Backend (Server – Node.js)</span>
+              <h3 style="margin-top: 0.5rem;">Servery, databáze a API</h3>
+              <ul class="styled-list" style="font-size: 0.86rem;">
+                <li>Zpracování přihlášení, ukládání dat do databází, e-shopové servery.</li>
+                <li>Chatovací servery v reálném čase a automatizační skripty.</li>
+                <li>Výhoda: stejný jazyk na klientu i na serveru.</li>
+              </ul>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">3. Desktop a Mobil</span>
+              <p style="font-size: 0.86rem; margin-top: 0.4rem;">
+                Například editor <strong>VS Code</strong> nebo aplikace <strong>Discord</strong> jsou napsané v webových technologiích a JavaScriptu (Electron / React Native).
+              </p>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #a855f7; color: #c084fc;">4. Chytrá zařízení a hry</span>
+              <p style="font-size: 0.86rem; margin-top: 0.4rem;">
+                Doplňky do prohlížečů (rozšíření pro Chrome), skriptování v herních enginech nebo IoT desky (Espruino).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 5: Jak JS připojit k HTML -->
+      <section class="slide" id="slide-5" data-title="Připojení JS k HTML">
+        <div class="slide-header">
+          <h2 class="slide-title">Jak spustit JavaScript na webové stránce?</h2>
+          <p class="slide-subtitle">Stejně jako CSS můžete JS napsat přímo do HTML, nebo (mnohem lépe) do samostatného souboru.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Doporučený způsob: externí soubor + defer</span>
+              <div class="code-block" style="font-size: 0.8rem; margin: 0.6rem 0;"><pre><code><span class="html-tag">&lt;head&gt;</span>
+  <span class="html-comm">&lt;!-- defer: stáhne se na pozadí, spustí až po HTML --&gt;</span>
+  <span class="html-tag">&lt;script</span> <span class="html-attr">src</span>=<span class="html-val">"app.js"</span> <span class="html-attr">defer</span><span class="html-tag">&gt;&lt;/script&gt;</span>
+<span class="html-tag">&lt;/head&gt;</span></code></pre></div>
+              <p style="font-size: 0.84rem;">
+                Atribut <code>defer</code> (který už znáte z tématu 011) zajistí, že skript nezablokuje načítání stránky a spustí se přesně ve chvíli, kdy už je celé HTML připravené.
+              </p>
+            </div>
+
+            <div class="content-card">
+              <span class="badge">Další možnosti (pro představu)</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.6rem 0;"><pre><code><span class="html-comm">&lt;!-- 1. Interní skript na konci body --&gt;</span>
+<span class="html-tag">&lt;script&gt;</span>
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Stránka je načtená!"</span>);
+<span class="html-tag">&lt;/script&gt;</span>
+
+<span class="html-comm">&lt;!-- 2. Inline v HTML (nedoporučuje se!) --&gt;</span>
+<span class="html-tag">&lt;button</span> <span class="html-attr">onclick</span>=<span class="html-val">"alert('Ahoj')"</span><span class="html-tag">&gt;</span>Klikni<span class="html-tag">&lt;/button&gt;</span></code></pre></div>
+              <div class="callout-box callout-warn">
+                <strong>Proč ne <code>onclick</code> v HTML?</strong> Míchá logiku s obsahem a na větším webu se to špatně udržuje. Vždy oddělujte HTML, CSS a JS.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 6: Vývojářská konzole DevTools -->
+      <section class="slide" id="slide-6" data-title="Vývojářská konzole DevTools">
+        <div class="slide-header">
+          <h2 class="slide-title">DevTools Console: Váš nejlepší kamarád při programování</h2>
+          <p class="slide-subtitle">Stiskněte klávesu F12 (nebo Ctrl+Shift+I) v libovolném prohlížeči a přepněte na záložku Console.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Základní příkazy do konzole</span>
+              <div class="code-block" style="font-size: 0.8rem; margin: 0.6rem 0;"><pre><code><span class="js-comment">// Běžný výpis hodnoty</span>
+<span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Skóre hráče:"</span>, <span class="js-num">150</span>);
+
+<span class="js-comment">// Žluté varování</span>
+<span class="js-var">console</span>.<span class="js-fn">warn</span>(<span class="js-str">"Heslo je příliš krátké!"</span>);
+
+<span class="js-comment">// Červená chyba</span>
+<span class="js-var">console</span>.<span class="js-fn">error</span>(<span class="js-str">"Nepodařilo se připojit."</span>);
+
+<span class="js-comment">// Přehledná tabulka pro pole a objekty</span>
+<span class="js-var">console</span>.<span class="js-fn">table</span>([<span class="js-str">"HTML"</span>, <span class="js-str">"CSS"</span>, <span class="js-str">"JS"</span>]);</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">K čemu konzole slouží?</span>
+              <ul class="styled-list" style="font-size: 0.86rem; margin-top: 0.6rem;">
+                <li><strong>Okamžité testování:</strong> Můžete si tam vyzkoušet výpočet nebo funkci bez zakládání souboru.</li>
+                <li><strong>Hledání chyb (Debugging):</strong> Když něco na stránce nefunguje, v konzoli svítí červená chyba s přesným číslem řádku.</li>
+                <li><strong>Sledování proměnných:</strong> Pomocí <code>console.log()</code> zjistíte, jakou hodnotu má proměnná v daný moment.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 7: Základní myšlenky a principy jazyka -->
+      <section class="slide" id="slide-7" data-title="Principy jazyka JavaScript">
+        <div class="slide-header">
+          <h2 class="slide-title">4 základní principy, jak JavaScript přemýšlí</h2>
+          <p class="slide-subtitle">Pochopení těchto vlastností vám ušetří hodiny hledání záhadných chyb.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">1. Interpretovaný / JIT překlad</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                Kód nemusíte předem zdlouhavě kompilovat do <code>.exe</code> souboru. Prohlížeč si přečte textový <code>.js</code> soubor a rovnou ho spustí (moderní enginy jako V8 ho za běhu zrychlují pomocí JIT kompilace).
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">2. Dynamické typování</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                U proměnné nemusíte předem psát <code>int</code> nebo <code>string</code>. JavaScript typ pozná sám podle hodnoty – což je rychlé na psaní, ale vyžaduje opatrnost při sčítání textu a čísel.
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #f59e0b; color: #fbbf24;">3. Jednovláknovost (Single-threaded)</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                JS dělá v jednu chvíli vždy jen jednu věc na hlavním vlákně. Pokud spustíte nekonečný cyklus nebo <code>alert()</code>, celá stránka zamrzne a nejde na nic kliknout.
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">4. Automatická správa paměti</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                <strong>Garbage Collector</strong> (uklízeč paměti) sám pozná, která data už program nepoužívá, a uvolní po nich místo v RAM. Nemusíte paměť ručně alokovat jako v jazyce C.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 8: Browser vs. Node.js -->
+      <section class="slide" id="slide-8" data-title="Browser vs. Node.js">
+        <div class="slide-header">
+          <h2 class="slide-title">Prohlížeč vs. Node.js: Stejný jazyk, jiné hřiště</h2>
+          <p class="slide-subtitle">Jádro jazyka (proměnné, cykly, funkce) je stejné, liší se nástroje, které prostředí poskytuje.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Prohlížeč (Client-side)</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.6rem;">
+                <li><strong>Má:</strong> <code>window</code> (okno), <code>document</code> (HTML stránka), reakce na myš a klávesnici.</li>
+                <li><strong>Nemá (z bezpečnosti):</strong> Přímý přístup na pevný disk uživatele – webová stránka vám nesmí sama mazat soubory v Počítači.</li>
+                <li><strong>Spuštění:</strong> Otevřením HTML souboru v prohlížeči.</li>
+              </ul>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Node.js (Server-side / Terminál)</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.6rem;">
+                <li><strong>Má:</strong> Přístup k souborům (<code>fs</code>), síti, databázi, objekt <code>process</code>.</li>
+                <li><strong>Nemá:</strong> Žádné okno prohlížeče ani HTML (<code>document</code> a <code>window</code> neexistují).</li>
+                <li><strong>Spuštění:</strong> V příkazové řádce příkazem <code>node script.js</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 9: Interaktivní konzole -->
+      <section class="slide" id="slide-9" data-title="Mini DevTools Konzole">
+        <div class="slide-header">
+          <h2 class="slide-title">Interaktivní laboratoř: Prohlížeč vs. Node.js</h2>
+          <p class="slide-subtitle">Vyzkoušejte stejné příkazy v obou prostředích a sledujte, proč některé fungují jen někde.</p>
+        </div>
+        <div class="slide-content">
+          <div class="console-lab">
+            <div class="content-card">
+              <div class="env-switch">
+                <button type="button" class="env-btn active" data-env="browser">Prohlížeč</button>
+                <button type="button" class="env-btn" data-env="node">Node.js</button>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.6rem;">
+                Kliknutím odešlete příkaz do simulované konzole:
+              </p>
+              <div class="preset-cmd-list">
+                <button type="button" class="preset-cmd-btn" data-cmd='console.log("Ahoj světe!")'>console.log("Ahoj světe!")</button>
+                <button type="button" class="preset-cmd-btn" data-cmd="15 + 27">15 + 27</button>
+                <button type="button" class="preset-cmd-btn" data-cmd="document.title">document.title</button>
+                <button type="button" class="preset-cmd-btn" data-cmd="window.innerWidth">window.innerWidth</button>
+                <button type="button" class="preset-cmd-btn" data-cmd="process.version">process.version</button>
+                <button type="button" class="preset-cmd-btn" data-cmd='fs.readFileSync("data.txt")'>fs.readFileSync("data.txt")</button>
+              </div>
+            </div>
+
+            <div class="terminal-window">
+              <div class="terminal-topbar">
+                <span id="consoleEnvLabel">Prostředí: Prohlížeč (V8 / DevTools)</span>
+                <button type="button" id="consoleClearBtn" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:0.75rem;">Vyčistit</button>
+              </div>
+              <div class="terminal-output" id="consoleOutput">
+                <div class="term-line-note">Přepínejte prostředí vlevo a zkoušejte jednotlivé příkazy.</div>
+              </div>
+              <div class="terminal-input-row">
+                <span style="color:#38bdf8;font-family:monospace;">&gt;</span>
+                <input type="text" class="terminal-input" id="consoleInput" placeholder='Zkus např. 12 * 8 nebo console.log("Test")'>
+                <button type="button" class="terminal-run-btn" id="consoleRunBtn">Spustit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 10: První skript a časté chyby -->
+      <section class="slide" id="slide-10" data-title="První skript a časté chyby">
+        <div class="slide-header">
+          <h2 class="slide-title">První funkční skript &amp; na co si dát pozor</h2>
+          <p class="slide-subtitle">JavaScript rozlišuje velká a malá písmena (case-sensitive) a chyby hlásí do konzole.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Ukázka: app.js</span>
+              <div class="code-block" style="font-size: 0.8rem; margin: 0.6rem 0;"><pre><code><span class="js-comment">// Jednořádkový komentář</span>
+<span class="js-kw">const</span> <span class="js-var">currentHour</span> = <span class="js-kw">new</span> <span class="js-fn">Date</span>().<span class="js-fn">getHours</span>();
+
+<span class="js-kw">if</span> (<span class="js-var">currentHour</span> &lt; <span class="js-num">12</span>) {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Dobré ráno!"</span>);
+} <span class="js-kw">else</span> {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Dobrý den!"</span>);
+}</code></pre></div>
+              <p style="font-size: 0.82rem; color: var(--text-secondary);">
+                Středník <code>;</code> na konci příkazu je v JS volitelný, ale jeho důsledné psaní zabraňuje nepříjemným chybám.
+              </p>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">3 nejčastější začátečnické chyby</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.6rem;">
+                <li><strong>Velká/malá písmena:</strong> <code>Console.log()</code> s velkým C nefunguje – musí být <code>console.log()</code>.</li>
+                <li><strong>Chybějící uvozovky:</strong> Text musí být v <code>"..."</code> nebo <code>'...'</code>, jinak si JS myslí, že jde o proměnnou.</li>
+                <li><strong>Skript bez <code>defer</code> v <code>&lt;head&gt;</code>:</strong> JS hledá tlačítko dřív, než ho prohlížeč vůbec stihl načíst z HTML.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 11: Shrnutí a opakovací otázky -->
+      <section class="slide" id="slide-11" data-title="Shrnutí a opakovací otázky">
+        <div class="slide-header">
+          <h2 class="slide-title">Shrnutí tématu &amp; opakovací otázky</h2>
+          <p class="slide-subtitle">Ověřte si, zda máte v základech JavaScriptu jasno, než přejdeme k syntaxi.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">01.</span>
+                <span>Jaký je rozdíl mezi Javou a JavaScriptem?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Jde o dva úplně odlišné programovací jazyky. Podobný název vznikl v roce 1995 čistě z marketingových důvodů, aby se tehdy nový jazyk svezl na popularitě Javy.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">02.</span>
+                <span>Proč u <code>&lt;script src="app.js" defer&gt;</code> přidáváme atribut <code>defer</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Skript se stahuje na pozadí a nezastaví vykreslování HTML. Spustí se až ve chvíli, kdy je celý HTML dokument načtený a připravený.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">03.</span>
+                <span>Proč v Node.js nefunguje příkaz <code>document.title</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Node.js běží na serveru nebo v terminálu – nemá žádné okno prohlížeče ani HTML stránku, takže objekty <code>document</code> a <code>window</code> tam neexistují.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">04.</span>
+                <span>Co znamená, že je JavaScript jednovláknový?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Na hlavním vlákně vykonává v jednu chvíli vždy jen jeden úkol. Dlouho běžící nebo blokující kód (např. nekonečný cyklus) proto dokáže zamrazit celou stránku.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="controls-bar" aria-label="Ovládání prezentace">
+      <a href="../039-CSS-Animace-a-Transformace/index.html" class="control-btn" id="prevLessonBtn" title="Předchozí téma: 039 CSS Animace a Transformace (Ctrl+Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+      </a>
+      <a href="../index.html" class="control-btn" id="moduleBtn" title="Katalog předmětu WEB">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      </a>
+      <a href="../041-Zakladni-syntaxe-JS/index.html" class="control-btn" id="nextLessonBtn" title="Další téma: 041 Základní syntaxe JavaScriptu (Ctrl+Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+      </a>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="prevSlideBtn" title="Předchozí snímek (Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="slide-counter" id="slideCounter" title="Otevřít osnovu snímků">1 / 11</span>
+      <button class="control-btn btn-nav-primary" id="nextSlideBtn" title="Další snímek (Mezerník / Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="tocToggleBtn" title="Osnova tématu (M/O)">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </button>
+      <button class="control-btn" id="fullscreenBtn" title="Celá obrazovka (F)">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+      <button class="control-btn" id="helpToggleBtn" title="Klávesové zkratky (?)">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="8" y1="16" x2="16" y2="16"></line></svg>
+      </button>
+    </nav>
+
+    <aside class="toc-overlay" id="tocOverlay" aria-hidden="true">
+      <div class="toc-drawer">
+        <div class="toc-header">
+          <h3 class="toc-title">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            Osnova: Úvod do JavaScriptu
+          </h3>
+          <button class="toc-close" id="tocCloseBtn" title="Zavřít osnovu">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="../../assets/js/presentation-core.js"></script>
+  <script src="intro-playground.js"></script>
+</body>
+
+</html>

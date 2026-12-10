@@ -386,23 +386,129 @@
         </div>
       </div>
 
-      <!-- Téma 040: Programování v JavaScriptu (V přípravě) -->
-      <div class="lesson-card" data-keywords="040 javascript es6 dom udalosti fetch api manipulace se stromem objekty pole async await plan" style="opacity: 0.85;">
+      <!-- Téma 040: Úvod do JavaScriptu (AKTIVNÍ) -->
+      <div class="lesson-card" data-keywords="040 uvod do javascriptu historie brendan eich ecmascript es6 prohlizec node.js konzole devtools script defer async interpretovany jazyk jednovlaknovost web">
         <div>
           <div class="lesson-card-top">
-            <span class="lesson-num">TÉMA 040</span>
-            <span class="lesson-exam-badge">V přípravě</span>
+            <span class="lesson-num" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.3); background: rgba(249, 115, 22, 0.12);">TÉMA 040</span>
+            <span class="lesson-exam-badge" style="color: #fb923c; background: rgba(249, 115, 22, 0.12); border-color: rgba(249, 115, 22, 0.3);">JavaScript &bull; Základy</span>
           </div>
-          <h2>Programování v JavaScriptu a DOM</h2>
+          <h2>Úvod do JavaScriptu</h2>
           <p class="lesson-desc">
-            Interaktivita na straně klienta. Standardy ECMAScript (ES6+), práce s Document Object Modelem (DOM) a Event Listener systémem. Asynchronní JavaScript (Promises, async/await), stahování dat přes Fetch API a zpracování formátu JSON.
+            Proč je JavaScript „elektřinou“ moderního webu. Historie vzniku v roce 1995, rozdíl mezi Javou a JavaScriptem, standard ECMAScript, spouštění v prohlížeči vs. Node.js, připojení skriptů k HTML (defer, async), práce s vývojářskou konzolí DevTools a základní principy chování jazyka.
           </p>
         </div>
         <div class="lesson-footer">
-          <span class="lesson-time">Připravuje se &bull; JavaScript &bull; DOM</span>
-          <span class="btn-launch-lesson" style="opacity: 0.5; pointer-events: none;">
-            Připravuje se
-          </span>
+          <span class="lesson-time">Klíčové téma &bull; 11 snímků &bull; Mini DevTools Konzole</span>
+          <a href="040-Uvod-do-JavaScriptu/index.html" class="btn-launch-lesson" style="color: #fb923c;">
+            Spustit prezentaci
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Téma 041: Základní syntaxe JavaScriptu (AKTIVNÍ) -->
+      <div class="lesson-card" data-keywords="041 zakladni syntaxe javascript promenne let const typy string number boolean null undefined aritmeticke operace logicke operace === pole array podminky if switch cykly for while funkce arrow vstup vystup web">
+        <div>
+          <div class="lesson-card-top">
+            <span class="lesson-num" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.3); background: rgba(249, 115, 22, 0.12);">TÉMA 041</span>
+            <span class="lesson-exam-badge" style="color: #fb923c; background: rgba(249, 115, 22, 0.12); border-color: rgba(249, 115, 22, 0.3);">Syntaxe &bull; Logika</span>
+          </div>
+          <h2>Základní syntaxe JavaScriptu</h2>
+          <p class="lesson-desc">
+            Stavební kameny jazyka: proměnné a konstanty (let vs. const), datové typy a template literals, aritmetické i logické operace a záludnost == vs. ===. Větvení if/else a switch, práce s poli, cykly for, while a for...of, deklarace funkcí i šipkové funkce a základní vstup/výstup.
+          </p>
+        </div>
+        <div class="lesson-footer">
+          <span class="lesson-time">Klíčové téma &bull; 12 snímků &bull; JS Laboratoř</span>
+          <a href="041-Zakladni-syntaxe-JS/index.html" class="btn-launch-lesson" style="color: #fb923c;">
+            Spustit prezentaci
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Téma 042: Práce s DOMem (AKTIVNÍ) -->
+      <div class="lesson-card" data-keywords="042 dom document object model querySelector querySelectorAll textContent innerHTML classList createElement append remove dataset closest traversing manipulace web">
+        <div>
+          <div class="lesson-card-top">
+            <span class="lesson-num" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.3); background: rgba(249, 115, 22, 0.12);">TÉMA 042</span>
+            <span class="lesson-exam-badge" style="color: #fb923c; background: rgba(249, 115, 22, 0.12); border-color: rgba(249, 115, 22, 0.3);">DOM &bull; Manipulace</span>
+          </div>
+          <h2>Práce s DOMem (Document Object Model)</h2>
+          <p class="lesson-desc">
+            Jak JavaScript vidí a mění živou HTML stránku. Získávání elementů přes querySelector, bezpečná úprava textu vs. innerHTML, přepínání CSS tříd (classList), vlastní data-* atributy, vytváření a vkládání nových uzlů (createElement, append), mazání prvků i pohyb po stromu pomocí closest().
+          </p>
+        </div>
+        <div class="lesson-footer">
+          <span class="lesson-time">Klíčové téma &bull; 12 snímků &bull; Live DOM Builder</span>
+          <a href="042-DOM-manipulace/index.html" class="btn-launch-lesson" style="color: #fb923c;">
+            Spustit prezentaci
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Téma 043: Události v JavaScriptu (AKTIVNÍ) -->
+      <div class="lesson-card" data-keywords="043 udalosti events addEventListener click input submit keydown event object target preventDefault bubbling stopPropagation event delegation formulare web">
+        <div>
+          <div class="lesson-card-top">
+            <span class="lesson-num" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.3); background: rgba(249, 115, 22, 0.12);">TÉMA 043</span>
+            <span class="lesson-exam-badge" style="color: #fb923c; background: rgba(249, 115, 22, 0.12); border-color: rgba(249, 115, 22, 0.3);">Interaktivita &bull; Events</span>
+          </div>
+          <h2>Události v JavaScriptu</h2>
+          <p class="lesson-desc">
+            Reakce stránky na uživatele: registrace posluchačů přes addEventListener, události myši, klávesnice a formulářů. Objekt události event (target, key), zastavení výchozí akce pomocí preventDefault(), princip bublání událostí (Event Bubbling), stopPropagation() a chytré delegování událostí.
+          </p>
+        </div>
+        <div class="lesson-footer">
+          <span class="lesson-time">Klíčové téma &bull; 12 snímků &bull; Event Bubbling Sandbox</span>
+          <a href="043-Udalosti-v-JS/index.html" class="btn-launch-lesson" style="color: #fb923c;">
+            Spustit prezentaci
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Téma 044: OOP v JavaScriptu (AKTIVNÍ) -->
+      <div class="lesson-card" data-keywords="044 oop objektove orientovane programovani tridy class konstruktor constructor this atributy metody private # getter setter static dedicnost extends super polymorfismus abstraktni tridy web">
+        <div>
+          <div class="lesson-card-top">
+            <span class="lesson-num" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.3); background: rgba(249, 115, 22, 0.12);">TÉMA 044</span>
+            <span class="lesson-exam-badge" style="color: #fb923c; background: rgba(249, 115, 22, 0.12); border-color: rgba(249, 115, 22, 0.3);">OOP &bull; ES6 Třídy</span>
+          </div>
+          <h2>OOP v JavaScriptu</h2>
+          <p class="lesson-desc">
+            Objektově orientované programování v moderním JS: třídy a instance, konstruktor a this, soukromé atributy a metody (#private), gettery a settery, statické metody (static), dědičnost pomocí extends a super, polymorfismus a simulace abstraktních tříd a metod v JavaScriptu.
+          </p>
+        </div>
+        <div class="lesson-footer">
+          <span class="lesson-time">Klíčové téma &bull; 12 snímků &bull; RPG Továrna instancí</span>
+          <a href="044-OOP-v-JavaScriptu/index.html" class="btn-launch-lesson" style="color: #fb923c;">
+            Spustit prezentaci
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Téma 045: Práce s daty – JSON a XML (AKTIVNÍ) -->
+      <div class="lesson-card" data-keywords="045 prace s daty json xml stringify parse try catch localstorage domparser fetch api serializace parsovani data web">
+        <div>
+          <div class="lesson-card-top">
+            <span class="lesson-num" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.3); background: rgba(249, 115, 22, 0.12);">TÉMA 045</span>
+            <span class="lesson-exam-badge" style="color: #fb923c; background: rgba(249, 115, 22, 0.12); border-color: rgba(249, 115, 22, 0.3);">JSON &bull; XML &bull; Data</span>
+          </div>
+          <h2>Práce s daty: JSON a XML</h2>
+          <p class="lesson-desc">
+            Přenos a ukládání strukturovaných dat na webu. Formát JSON (pravidla syntaxe, JSON.stringify a JSON.parse, bezpečné ošetření přes try/catch), ukládání objektů do localStorage, značkovací jazyk XML a jeho zpracování pomocí DOMParser, srovnání JSON vs. XML a úvod do fetch API.
+          </p>
+        </div>
+        <div class="lesson-footer">
+          <span class="lesson-time">Klíčové téma &bull; 12 snímků &bull; JSON &amp; XML Validátor</span>
+          <a href="045-Prace-s-daty-JSON-XML/index.html" class="btn-launch-lesson" style="color: #fb923c;">
+            Spustit prezentaci
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
         </div>
       </div>
 

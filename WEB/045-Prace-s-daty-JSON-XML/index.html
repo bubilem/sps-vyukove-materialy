@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Téma 045: Práce s daty – JSON a XML | WEB • SPŠ</title>
+  <meta name="description" content="Výuková prezentace SPŠ: Práce s daty v JavaScriptu – JSON (stringify, parse, try/catch), localStorage, XML (DOMParser), srovnání a úvod do fetch API.">
+
+  <link rel="stylesheet" href="../../assets/css/presentation-core.css">
+  <link rel="stylesheet" href="../../assets/css/syntax/web.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-background">
+    <div class="bg-glow-1" style="background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);"></div>
+    <div class="bg-glow-2" style="background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%);"></div>
+    <div class="bg-grid-overlay"></div>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <div class="presentation-container">
+
+    <header class="presentation-header">
+      <div class="header-left">
+        <nav class="breadcrumb-nav" aria-label="Drobečková navigace">
+          <a href="../../index.html" class="breadcrumb-link" title="Centrální rozcestník SPŠ">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Rozcestník SPŠ
+          </a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="../index.html" class="breadcrumb-link" title="Předmět WEB">WEB</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item">045 Práce s daty (JSON, XML)</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="breadcrumbSlide">Snímek 1</span>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <span class="tag tag-exam" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.12);">JSON &bull; XML &bull; Data</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Přepnout motiv (Dark / Light)">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="slide-viewport">
+
+      <!-- SNÍMEK 1: Titulní -->
+      <section class="slide slide--title active" id="slide-1" data-title="Práce s daty: JSON a XML">
+        <div class="slide-content">
+          <div class="title-badge-group">
+            <span class="badge badge-accent">Předmět WEB &bull; Téma 045</span>
+            <span class="badge">Datové formáty</span>
+            <span class="badge" style="border-color: rgba(249, 115, 22, 0.4); color: #fb923c;">JSON &bull; XML &bull; localStorage &bull; fetch</span>
+          </div>
+          <h1 class="hero-title">Práce s daty: JSON a XML</h1>
+          <p class="hero-subtitle">
+            Jak si weby a servery posílají a ukládají data &bull; Formát JSON (<code>JSON.stringify</code>, <code>JSON.parse</code>), bezpečné ošetření chyb přes <code>try/catch</code>, ukládání do <code>localStorage</code>, zpracování XML přes <code>DOMParser</code> a srovnání obou formátů.
+          </p>
+
+          <div class="summary-grid" style="margin-top: 2rem; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #f97316;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Formát JSON
+              </h4>
+              <p>Nejrozšířenější textový formát pro moderní webová API a ukládání dat.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #38bdf8;"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                Formát XML
+              </h4>
+              <p>Značkovací jazyk příbuzný HTML, dodnes důležitý v bankách, RSS a SVG.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #10b981;"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                localStorage
+              </h4>
+              <p>Trvalé uložení košíku nebo nastavení uživatele přímo v prohlížeči.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #a855f7;"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+                Fetch API
+              </h4>
+              <p>Jak si JavaScript stáhne čerstvá JSON data ze serveru na pozadí.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 2: Proč potřebujeme datové formáty -->
+      <section class="slide" id="slide-2" data-title="Proč potřebujeme datové formáty">
+        <div class="slide-header">
+          <h2 class="slide-title">Proč nestačí poslat objekt přímo po síti?</h2>
+          <p class="slide-subtitle">Po internetu ani do paměti prohlížeče nelze poslat živý JS objekt z RAM – musíme ho zabalit do textu.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Serializace &rarr; Přenos &rarr; Parsování</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.55rem;">
+                <li><strong>Serializace (Zabalení):</strong> Převod objektu nebo pole na obyčejný textový řetězec.</li>
+                <li><strong>Přenos / Uložení:</strong> Text projde přes HTTP (téma 011) nebo se uloží na disk.</li>
+                <li><strong>Parsování (Vybalení):</strong> Příjemce (třeba JS v prohlížeči nebo Python na serveru) text rozluští zpět na živý objekt.</li>
+              </ul>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Nezávislost na jazyku</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                Server může být napsaný v Pythonu, C# nebo PHP, zatímco frontend běží v JavaScriptu. JSON i XML jsou univerzální „esperanto“, kterému rozumí každý programovací jazyk.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 3: JSON – syntaxe -->
+      <section class="slide" id="slide-3" data-title="Formát JSON a jeho pravidla">
+        <div class="slide-header">
+          <h2 class="slide-title">JSON (JavaScript Object Notation)</h2>
+          <p class="slide-subtitle">Vypadá skoro jako objekt v JavaScriptu, ale má mnohem přísnější pravidla.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Ukázka validního JSONu</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code>{
+  <span class="js-str">"username"</span>: <span class="js-str">"karel_99"</span>,
+  <span class="js-str">"level"</span>: <span class="js-num">14</span>,
+  <span class="js-str">"isVip"</span>: <span class="js-kw">false</span>,
+  <span class="js-str">"inventory"</span>: [<span class="js-str">"sword"</span>, <span class="js-str">"shield"</span>],
+  <span class="js-str">"guild"</span>: <span class="js-kw">null</span>
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">4 přísná pravidla JSONu</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li>Všechny klíče i texty musí být v <strong>dvojitých uvozovkách <code>"..."</code></strong> (jednoduché <code>'...'</code> jsou chyba!).</li>
+                <li>Za poslední položkou nesmí být <strong>koncová čárka</strong>.</li>
+                <li>JSON <strong>neumí komentáře</strong> ani funkce/metody.</li>
+                <li>Povolené hodnoty: objekt, pole, string, number, boolean, <code>null</code> (ne <code>undefined</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 4: JSON v JS -->
+      <section class="slide" id="slide-4" data-title="JSON.stringify a JSON.parse">
+        <div class="slide-header">
+          <h2 class="slide-title">Práce s JSONem v JS: <code>stringify</code>, <code>parse</code> a <code>try/catch</code></h2>
+          <p class="slide-subtitle">Dvě vestavěné funkce pro převod mezi JS objektem a JSON textem.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Převod tam a zpět</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">user</span> = { <span class="js-var">name</span>: <span class="js-str">"Petr"</span>, <span class="js-var">score</span>: <span class="js-num">42</span> };
+
+<span class="js-comment">// 1. Objekt -> JSON text (serializace):</span>
+<span class="js-kw">const</span> <span class="js-var">jsonText</span> = <span class="js-var">JSON</span>.<span class="js-fn">stringify</span>(<span class="js-var">user</span>);
+
+<span class="js-comment">// 2. JSON text -> Objekt (parsování):</span>
+<span class="js-kw">const</span> <span class="js-var">parsedUser</span> = <span class="js-var">JSON</span>.<span class="js-fn">parse</span>(<span class="js-var">jsonText</span>);</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Bezpečné parsování přes <code>try / catch</code></span>
+              <div class="code-block" style="font-size: 0.76rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">try</span> {
+  <span class="js-kw">const</span> <span class="js-var">data</span> = <span class="js-var">JSON</span>.<span class="js-fn">parse</span>(<span class="js-var">rawText</span>);
+} <span class="js-kw">catch</span> (<span class="js-var">err</span>) {
+  <span class="js-var">console</span>.<span class="js-fn">error</span>(<span class="js-str">"Poškozený JSON:"</span>, <span class="js-var">err</span>.<span class="js-var">message</span>);
+}</code></pre></div>
+              <p style="font-size: 0.82rem; color: var(--text-secondary);">
+                Pokud přijde nevalidní JSON, <code>JSON.parse()</code> vyhodí chybu a bez <code>try/catch</code> by spadl celý zbytek skriptu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 5: localStorage -->
+      <section class="slide" id="slide-5" data-title="Ukládání dat: localStorage">
+        <div class="slide-header">
+          <h2 class="slide-title">Praktické využití JSONu: <code>localStorage</code></h2>
+          <p class="slide-subtitle">Prohlížeč má malou vestavěnou paměť, která přežije i zavření karty. Umí ale ukládat jen text.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Uložení a načtení košíku</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">cart</span> = [{ <span class="js-var">id</span>: <span class="js-num">1</span>, <span class="js-var">qty</span>: <span class="js-num">2</span> }];
+
+<span class="js-comment">// Uložení (musíme převést na text!):</span>
+<span class="js-var">localStorage</span>.<span class="js-fn">setItem</span>(<span class="js-str">"cart"</span>, <span class="js-var">JSON</span>.<span class="js-fn">stringify</span>(<span class="js-var">cart</span>));
+
+<span class="js-comment">// Načtení:</span>
+<span class="js-kw">const</span> <span class="js-var">raw</span> = <span class="js-var">localStorage</span>.<span class="js-fn">getItem</span>(<span class="js-str">"cart"</span>);
+<span class="js-kw">const</span> <span class="js-var">savedCart</span> = <span class="js-var">raw</span> ? <span class="js-var">JSON</span>.<span class="js-fn">parse</span>(<span class="js-var">raw</span>) : [];</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">Co se stane bez JSON.stringify?</span>
+              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                Když do <code>localStorage.setItem("cart", cart)</code> pošlete rovnou objekt nebo pole, prohlížeč ho převede na bezcenný text <code>"[object Object]"</code> a data jsou navždy ztracena.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 6: XML -->
+      <section class="slide" id="slide-6" data-title="Formát XML">
+        <div class="slide-header">
+          <h2 class="slide-title">XML (eXtensible Markup Language)</h2>
+          <p class="slide-subtitle">Vypadá jako HTML, ale značky si vymýšlíte sami podle toho, jaká data popisujete.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Ukázka XML dokumentu</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="html-tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="html-tag">&lt;catalog&gt;</span>
+  <span class="html-tag">&lt;book</span> <span class="html-attr">id</span>=<span class="html-val">"b1"</span><span class="html-tag">&gt;</span>
+    <span class="html-tag">&lt;title&gt;</span>Webové technologie<span class="html-tag">&lt;/title&gt;</span>
+    <span class="html-tag">&lt;price&gt;</span>390<span class="html-tag">&lt;/price&gt;</span>
+  <span class="html-tag">&lt;/book&gt;</span>
+<span class="html-tag">&lt;/catalog&gt;</span></code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Kde XML dodnes potkáte?</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li><strong>Banky, účetnictví a stát:</strong> Elektronické faktury, datové schránky.</li>
+                <li><strong>Web:</strong> <code>sitemap.xml</code> pro vyhledávače, RSS kanály, vektorové obrázky <code>.svg</code>.</li>
+                <li><strong>Pravidlo (Well-formed):</strong> Každý tag musí být správně uzavřen a existuje právě jeden kořenový element.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 7: Zpracování XML v JS -->
+      <section class="slide" id="slide-7" data-title="Zpracování XML pomocí DOMParser">
+        <div class="slide-header">
+          <h2 class="slide-title">Čtení XML v JavaScriptu: <code>DOMParser</code></h2>
+          <p class="slide-subtitle">Skvělá zpráva: XML má stromovou strukturu, takže po rozparsování na něm fungují stejné metody jako na HTML DOMu!</p>
+        </div>
+        <div class="slide-content">
+          <div class="content-card">
+            <span class="badge badge-accent">Převod XML textu na strom a čtení přes querySelector</span>
+            <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">parser</span> = <span class="js-kw">new</span> <span class="js-fn">DOMParser</span>();
+<span class="js-kw">const</span> <span class="js-var">xmlDoc</span> = <span class="js-var">parser</span>.<span class="js-fn">parseFromString</span>(<span class="js-var">xmlText</span>, <span class="js-str">"text/xml"</span>);
+
+<span class="js-comment">// Kontrola chyby a čtení hodnoty:</span>
+<span class="js-kw">const</span> <span class="js-var">title</span> = <span class="js-var">xmlDoc</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"book &gt; title"</span>).<span class="js-var">textContent</span>;
+<span class="js-kw">const</span> <span class="js-var">bookId</span> = <span class="js-var">xmlDoc</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"book"</span>).<span class="js-fn">getAttribute</span>(<span class="js-str">"id"</span>);</code></pre></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 8: Srovnání JSON vs XML -->
+      <section class="slide" id="slide-8" data-title="Srovnání JSON vs. XML">
+        <div class="slide-header">
+          <h2 class="slide-title">JSON vs. XML: Kdy použít který formát?</h2>
+          <p class="slide-subtitle">Oba popisují strukturovaná data, ale každý vyniká v jiné situaci.</p>
+        </div>
+        <div class="slide-content">
+          <div class="content-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vlastnost</th>
+                  <th>JSON</th>
+                  <th>XML</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Čitelnost a velikost</strong></td>
+                  <td>Stručný, menší objem dat po síti</td>
+                  <td>Upovídaný (uzavírací značky zdvojnásobují text)</td>
+                </tr>
+                <tr>
+                  <td><strong>Práce v JavaScriptu</strong></td>
+                  <td>Nativní a blesková (<code>JSON.parse</code>)</td>
+                  <td>Nutný <code>DOMParser</code> a procházení uzlů</td>
+                </tr>
+                <tr>
+                  <td><strong>Datové typy</strong></td>
+                  <td>Rozlišuje čísla, boolean, pole, <code>null</code></td>
+                  <td>Všechno je text (nutno ručně převádět)</td>
+                </tr>
+                <tr>
+                  <td><strong>Typické použití</strong></td>
+                  <td>Moderní webová API, hry, <code>localStorage</code></td>
+                  <td>Bankovnictví, faktury, RSS, SVG, konfigurace</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 9: Ochutnávka fetch API -->
+      <section class="slide" id="slide-9" data-title="Načtení dat ze serveru (fetch)">
+        <div class="slide-header">
+          <h2 class="slide-title">Jak se data dostanou na web? Ochutnávka <code>fetch()</code></h2>
+          <p class="slide-subtitle">Propojení s HTTP požadavky z tématu 011: stažení JSONu ze serveru bez znovunačtení stránky.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Moderní zápis s async / await</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">async function</span> <span class="js-fn">loadWeather</span>() {
+  <span class="js-kw">const</span> <span class="js-var">response</span> = <span class="js-kw">await</span> <span class="js-fn">fetch</span>(<span class="js-str">"/api/weather.json"</span>);
+  <span class="js-kw">if</span> (!<span class="js-var">response</span>.<span class="js-var">ok</span>) <span class="js-kw">throw new</span> <span class="js-fn">Error</span>(<span class="js-str">"Chyba sítě"</span>);
+
+  <span class="js-kw">const</span> <span class="js-var">data</span> = <span class="js-kw">await</span> <span class="js-var">response</span>.<span class="js-fn">json</span>();
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-var">data</span>.<span class="js-var">temperature</span>);
+}</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #a855f7; color: #c084fc;">Co se děje na pozadí?</span>
+              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                Stažení dat ze serveru trvá několik desítek milisekund. Klíčové slovo <code>await</code> způsobí, že funkce počká na odpověď ze sítě, aniž by zamrzlo hlavní vlákno prohlížeče!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 10: Interaktivní JSON & XML Validátor -->
+      <section class="slide" id="slide-10" data-title="JSON & XML Validátor">
+        <div class="slide-header">
+          <h2 class="slide-title">Interaktivní laboratoř: JSON &amp; XML Validátor + <code>localStorage</code></h2>
+          <p class="slide-subtitle">Upravte data vlevo, schválně udělejte chybu (třeba smažte uvozovku nebo tag) a sledujte reakci parseru.</p>
+        </div>
+        <div class="slide-content">
+          <div class="data-lab">
+            <div class="content-card">
+              <textarea id="dataEditor" class="data-editor" spellcheck="false"></textarea>
+              <div class="data-btn-row">
+                <button type="button" class="data-btn" id="btnParseJson">Ověřit JSON</button>
+                <button type="button" class="data-btn" id="btnParseXml">Ověřit XML</button>
+                <button type="button" class="data-btn" id="btnSampleJson">Ukázka JSON</button>
+                <button type="button" class="data-btn" id="btnSampleXml">Ukázka XML</button>
+                <button type="button" class="data-btn" id="btnSaveLocal">Uložit do localStorage</button>
+                <button type="button" class="data-btn" id="btnLoadLocal">Načíst z localStorage</button>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge badge-accent">Výsledek parseru</span>
+              <div class="data-status" id="dataStatusBox" style="margin-top:0.55rem;">Klikněte na "Ověřit JSON" nebo "Ověřit XML".</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 11: Časté chyby -->
+      <section class="slide" id="slide-11" data-title="Časté chyby při práci s daty">
+        <div class="slide-header">
+          <h2 class="slide-title">Časté chyby při práci s JSONem a XML</h2>
+          <p class="slide-subtitle">Drobnosti, na kterých nejčastěji ztroskotá validace dat.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">1. Koncová čárka a jednoduché uvozovky v JSONu</span>
+              <p style="font-size: 0.85rem; margin-top: 0.45rem;">
+                Zápis <code>{ 'name': 'Jan', }</code> je platný v JS, ale <strong>neplatný v JSONu</strong>! JSON vyžaduje dvojité uvozovky a žádnou čárku za poslední položkou.
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">2. Chybějící <code>try / catch</code> u <code>JSON.parse</code></span>
+              <p style="font-size: 0.85rem; margin-top: 0.45rem;">
+                Vždy předpokládejte, že externí data nebo obsah <code>localStorage</code> mohou být poškozené. Obalte <code>JSON.parse()</code> do bloku <code>try { ... } catch</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 12: Shrnutí a opakovací otázky -->
+      <section class="slide" id="slide-12" data-title="Shrnutí a opakovací otázky">
+        <div class="slide-header">
+          <h2 class="slide-title">Shrnutí &amp; opakovací otázky</h2>
+          <p class="slide-subtitle">Závěrečná kontrola znalostí ze základů JavaScriptu a práce s daty.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">01.</span>
+                <span>K čemu slouží <code>JSON.stringify()</code> a <code>JSON.parse()</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                <code>JSON.stringify()</code> převede JS objekt nebo pole na JSON text (serializace). <code>JSON.parse()</code> udělá opak – rozluští JSON text zpět na živý JS objekt.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">02.</span>
+                <span>Proč je zápis <code>{ 'a': 1, }</code> v souboru <code>data.json</code> neplatný?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Obsahuje hned dvě chyby podle specifikace JSON: jednoduché uvozovky místo dvojitých <code>"a"</code> a koncovou čárku za poslední položkou.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">03.</span>
+                <span>Jak v JavaScriptu zpracujete text ve formátu XML?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Pomocí vestavěného nástroje <code>new DOMParser().parseFromString(xmlText, "text/xml")</code>, který vytvoří DOM strom, ze kterého pak čtete data přes <code>querySelector()</code>.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">04.</span>
+                <span>Proč před uložením pole do <code>localStorage</code> musíme použít <code>JSON.stringify()</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                <code>localStorage</code> umí ukládat výhradně textové řetězce (string). Bez převodu na JSON by se objekt uložil jen jako nepoužitelný text <code>"[object Object]"</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="controls-bar" aria-label="Ovládání prezentace">
+      <a href="../044-OOP-v-JavaScriptu/index.html" class="control-btn" id="prevLessonBtn" title="Předchozí téma: 044 OOP v JavaScriptu (Ctrl+Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+      </a>
+      <a href="../index.html" class="control-btn" id="moduleBtn" title="Katalog předmětu WEB">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      </a>
+      <a href="#" class="control-btn disabled" id="nextLessonBtn" aria-disabled="true" tabindex="-1" title="Další téma: 050 Optimalizace výkonu a SEO (V přípravě)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+      </a>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="prevSlideBtn" title="Předchozí snímek (Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="slide-counter" id="slideCounter" title="Otevřít osnovu snímků">1 / 12</span>
+      <button class="control-btn btn-nav-primary" id="nextSlideBtn" title="Další snímek (Mezerník / Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="tocToggleBtn" title="Osnova tématu (M/O)">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </button>
+      <button class="control-btn" id="fullscreenBtn" title="Celá obrazovka (F)">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+      <button class="control-btn" id="helpToggleBtn" title="Klávesové zkratky (?)">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="8" y1="16" x2="16" y2="16"></line></svg>
+      </button>
+    </nav>
+
+    <aside class="toc-overlay" id="tocOverlay" aria-hidden="true">
+      <div class="toc-drawer">
+        <div class="toc-header">
+          <h3 class="toc-title">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            Osnova: Práce s daty
+          </h3>
+          <button class="toc-close" id="tocCloseBtn" title="Zavřít osnovu">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="../../assets/js/presentation-core.js"></script>
+  <script src="data-playground.js"></script>
+</body>
+
+</html>

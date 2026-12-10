@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Téma 043: Události v JavaScriptu | WEB • SPŠ</title>
+  <meta name="description" content="Výuková prezentace SPŠ: Události v JS – addEventListener, myš, klávesnice, formuláře, objekt event, preventDefault, bubbling a delegování událostí.">
+
+  <link rel="stylesheet" href="../../assets/css/presentation-core.css">
+  <link rel="stylesheet" href="../../assets/css/syntax/web.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-background">
+    <div class="bg-glow-1" style="background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);"></div>
+    <div class="bg-glow-2" style="background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%);"></div>
+    <div class="bg-grid-overlay"></div>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <div class="presentation-container">
+
+    <header class="presentation-header">
+      <div class="header-left">
+        <nav class="breadcrumb-nav" aria-label="Drobečková navigace">
+          <a href="../../index.html" class="breadcrumb-link" title="Centrální rozcestník SPŠ">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Rozcestník SPŠ
+          </a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="../index.html" class="breadcrumb-link" title="Předmět WEB">WEB</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item">043 Události v JS</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="breadcrumbSlide">Snímek 1</span>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <span class="tag tag-exam" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.12);">Interaktivita &bull; Events</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Přepnout motiv (Dark / Light)">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="slide-viewport">
+
+      <!-- SNÍMEK 1: Titulní -->
+      <section class="slide slide--title active" id="slide-1" data-title="Události v JavaScriptu">
+        <div class="slide-content">
+          <div class="title-badge-group">
+            <span class="badge badge-accent">Předmět WEB &bull; Téma 043</span>
+            <span class="badge">Interaktivní web</span>
+            <span class="badge" style="border-color: rgba(249, 115, 22, 0.4); color: #fb923c;">addEventListener &bull; Bubbling &bull; Delegování</span>
+          </div>
+          <h1 class="hero-title">Události v JavaScriptu</h1>
+          <p class="hero-subtitle">
+            Jak stránka poslouchá a reaguje na uživatele &bull; Registrace posluchačů přes <code>addEventListener</code>, práce s objektem události <code>event</code>, zastavení výchozí akce (<code>preventDefault</code>), princip bublání a chytré delegování událostí.
+          </p>
+
+          <div class="summary-grid" style="margin-top: 2rem; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #f97316;"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                Posluchači
+              </h4>
+              <p><code>addEventListener</code> čeká na kliknutí, stisk klávesy nebo odeslání formuláře.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #38bdf8;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                Objekt event
+              </h4>
+              <p>Nese detaily: na co se kliklo (<code>e.target</code>) a jaká klávesa byla stisknuta.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #10b981;"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 18 12 13 7 18"></polyline></svg>
+                Bublání (Bubbling)
+              </h4>
+              <p>Událost stoupá od tlačítka přes kartu až k celému dokumentu.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #a855f7;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+                Delegování
+              </h4>
+              <p>Jeden posluchač na rodiči obslouží i stovku dynamicky přidaných tlačítek.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 2: Princip událostí -->
+      <section class="slide" id="slide-2" data-title="Princip událostí">
+        <div class="slide-header">
+          <h2 class="slide-title">Událostně řízené programování</h2>
+          <p class="slide-subtitle">Webová aplikace není skript, který proběhne a skončí – je to recepční čekající na podněty.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Jak to funguje?</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                Když se stránka načte, prohlížeč dál běží a hlídá vše, co děláte: pohyb myší, kliknutí, psaní na klávesnici, scrollování nebo změnu velikosti okna. Každá taková akce vyvolá <strong>událost (Event)</strong>.
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">3 kroky obsluhy</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li><strong>1. Cíl:</strong> Najdu prvek v DOMu (např. tlačítko „Odeslat“).</li>
+                <li><strong>2. Typ události:</strong> Řeknu, na co čekám (<code>"click"</code>).</li>
+                <li><strong>3. Reakce (Handler):</strong> Funkce, která se spustí ve chvíli, kdy událost nastane.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 3: addEventListener -->
+      <section class="slide" id="slide-3" data-title="Registrace přes addEventListener">
+        <div class="slide-header">
+          <h2 class="slide-title">Registrace události: <code>addEventListener</code></h2>
+          <p class="slide-subtitle">Moderní a čistý způsob, jak připojit reakci k libovolnému prvku na stránce.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Základní syntaxe</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">likeBtn</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"#likeBtn"</span>);
+
+<span class="js-var">likeBtn</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"click"</span>, () =&gt; {
+  <span class="js-var">likeBtn</span>.<span class="js-var">classList</span>.<span class="js-fn">toggle</span>(<span class="js-str">"is-liked"</span>);
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Kliknuto na Like!"</span>);
+});</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Výhody oproti <code>element.onclick</code></span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li>Na jeden prvek můžete připojit <strong>více různých funkcí</strong> (<code>onclick</code> by tu předchozí přepsal).</li>
+                <li>Podporuje fázi zachycení a jednorázové spuštění <code>{ once: true }</code>.</li>
+                <li>Funkci lze později odpojit přes <code>removeEventListener</code> (pokud je pojmenovaná).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 4: Nejčastější typy událostí -->
+      <section class="slide" id="slide-4" data-title="Přehled nejčastějších událostí">
+        <div class="slide-header">
+          <h2 class="slide-title">Nejčastější události v prohlížeči</h2>
+          <p class="slide-subtitle">Rozdělené podle toho, odkud akce přichází.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-3-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Myš a dotyk</span>
+              <ul class="styled-list" style="font-size: 0.84rem; margin-top: 0.5rem;">
+                <li><code>click</code> – kliknutí (funguje i na Enter u tlačítka)</li>
+                <li><code>dblclick</code> – dvojklik</li>
+                <li><code>mouseenter</code> / <code>mouseleave</code> – najetí / odjetí myší</li>
+              </ul>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Klávesnice</span>
+              <ul class="styled-list" style="font-size: 0.84rem; margin-top: 0.5rem;">
+                <li><code>keydown</code> – stisk klávesy (ideální pro hry a zkratky jako Esc)</li>
+                <li><code>keyup</code> – uvolnění klávesy</li>
+              </ul>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Formuláře a okno</span>
+              <ul class="styled-list" style="font-size: 0.84rem; margin-top: 0.5rem;">
+                <li><code>input</code> – okamžitě při každém napsaném znaku</li>
+                <li><code>change</code> – po opuštění pole nebo výběru v <code>&lt;select&gt;</code></li>
+                <li><code>submit</code> – odeslání celého <code>&lt;form&gt;</code></li>
+                <li><code>DOMContentLoaded</code> – HTML je připraveno</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 5: Objekt události (event) -->
+      <section class="slide" id="slide-5" data-title="Objekt události (event)">
+        <div class="slide-header">
+          <h2 class="slide-title">Objekt události (<code>event</code> / <code>e</code>): Co přesně se stalo?</h2>
+          <p class="slide-subtitle">Prohlížeč vaší funkci automaticky předá parametr s podrobnostmi o události.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Práce s parametrem <code>e</code></span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-var">document</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"keydown"</span>, (<span class="js-var">e</span>) =&gt; {
+  <span class="js-kw">if</span> (<span class="js-var">e</span>.<span class="js-var">key</span> === <span class="js-str">"Escape"</span>) {
+    <span class="js-fn">closeModal</span>();
+  }
+});
+
+<span class="js-var">box</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"click"</span>, (<span class="js-var">e</span>) =&gt; {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Kliknutý prvek:"</span>, <span class="js-var">e</span>.<span class="js-var">target</span>);
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Souřadnice:"</span>, <span class="js-var">e</span>.<span class="js-var">clientX</span>, <span class="js-var">e</span>.<span class="js-var">clientY</span>);
+});</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #a855f7; color: #c084fc;"><code>e.target</code> vs. <code>e.currentTarget</code></span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li><strong><code>e.target</code>:</strong> Konkrétní nejvnitřnější prvek, na který uživatel skutečně klikl (např. ikonka uvnitř tlačítka).</li>
+                <li><strong><code>e.currentTarget</code>:</strong> Prvek, na kterém je zavěšený samotný <code>addEventListener</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 6: preventDefault() -->
+      <section class="slide" id="slide-6" data-title="Zastavení výchozí akce: preventDefault()">
+        <div class="slide-header">
+          <h2 class="slide-title">Zastavení výchozího chování: <code>e.preventDefault()</code></h2>
+          <p class="slide-subtitle">Některé HTML prvky mají vlastní zabudovanou reakci – třeba formulář po odeslání obnoví celou stránku.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Formulář bez znovunačtení stránky</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">form</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"#loginForm"</span>);
+
+<span class="js-var">form</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"submit"</span>, (<span class="js-var">e</span>) =&gt; {
+  <span class="js-var">e</span>.<span class="js-fn">preventDefault</span>(); <span class="js-comment">// Zabrání F5 reloadu!</span>
+
+  <span class="js-kw">const</span> <span class="js-var">email</span> = <span class="js-var">form</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"[name='email']"</span>).<span class="js-var">value</span>;
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-str">"Zpracovávám v JS:"</span>, <span class="js-var">email</span>);
+});</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Další použití</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li>U odkazu <code>&lt;a href="..."&gt;</code> zabrání okamžitému opuštění stránky (třeba když chceme nejdřív otevřít potvrzovací dialog).</li>
+                <li>U události <code>contextmenu</code> může nahradit výchozí pravé menu prohlížeče vlastním menu aplikace.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 7: Event Bubbling a Capturing -->
+      <section class="slide" id="slide-7" data-title="Bublání událostí (Event Bubbling)">
+        <div class="slide-header">
+          <h2 class="slide-title">Bublání událostí (Event Bubbling)</h2>
+          <p class="slide-subtitle">Když kliknete na tlačítko uvnitř karty, klikli jste zároveň i na kartu, na sekci i na celé <code>body</code>.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Jak bublání probíhá?</span>
+              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                Událost nejprve sjede dolů k cíli (fáze <em>Capturing</em> – v praxi se používá zřídka) a pak jako bublina ve vodě <strong>stoupá vzhůru (Bubbling)</strong> přes všechny rodiče až k <code>document</code>.
+              </p>
+              <div class="callout-box callout-info">
+                <strong>Kdy to zastavit?</strong> Pokud máte klikací kartu produktu a uvnitř tlačítko „Oblíbené“, kliknutí na srdíčko by otevřelo i detail karty. Řešení: uvnitř posluchače srdíčka zavolejte <code>e.stopPropagation()</code>.
+              </div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">Zastavení bublání</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-var">favBtn</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"click"</span>, (<span class="js-var">e</span>) =&gt; {
+  <span class="js-var">e</span>.<span class="js-fn">stopPropagation</span>(); <span class="js-comment">// Nepustí kliknutí na kartu!</span>
+  <span class="js-var">favBtn</span>.<span class="js-var">classList</span>.<span class="js-fn">toggle</span>(<span class="js-str">"active"</span>);
+});</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 8: Delegování událostí -->
+      <section class="slide" id="slide-8" data-title="Delegování událostí (Event Delegation)">
+        <div class="slide-header">
+          <h2 class="slide-title">Delegování událostí: Chytré využití bublání</h2>
+          <p class="slide-subtitle">Proč věšet 100 posluchačů na 100 tlačítek, když stačí jediný na jejich společném rodiči?</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">1 posluchač pro celý seznam</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">taskList</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"#taskList"</span>);
+
+<span class="js-var">taskList</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"click"</span>, (<span class="js-var">e</span>) =&gt; {
+  <span class="js-kw">const</span> <span class="js-var">deleteBtn</span> = <span class="js-var">e</span>.<span class="js-var">target</span>.<span class="js-fn">closest</span>(<span class="js-str">".btn-delete"</span>);
+  <span class="js-kw">if</span> (!<span class="js-var">deleteBtn</span>) <span class="js-kw">return</span>; <span class="js-comment">// kliklo se mimo tlačítko</span>
+
+  <span class="js-var">deleteBtn</span>.<span class="js-fn">closest</span>(<span class="js-str">"li"</span>).<span class="js-fn">remove</span>();
+});</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">2 obrovské výhody</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li><strong>Šetří paměť:</strong> Místo stovek posluchačů máte v paměti jen jeden.</li>
+                <li><strong>Funguje i pro budoucí prvky:</strong> Když přes <code>createElement</code> přidáte do seznamu novou položku, klikání na ni bude okamžitě fungovat bez dalšího nastavování!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 9: Formuláře a živá validace -->
+      <section class="slide" id="slide-9" data-title="Živá validace formulářů">
+        <div class="slide-header">
+          <h2 class="slide-title">Praktická ukázka: Živá kontrola hesla při psaní</h2>
+          <p class="slide-subtitle">Kombinace události <code>input</code> a práce s DOMem pro okamžitou zpětnou vazbu uživateli.</p>
+        </div>
+        <div class="slide-content">
+          <div class="content-card">
+            <span class="badge badge-accent">Okamžitá reakce na každý znak</span>
+            <div class="code-block" style="font-size: 0.8rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">passInput</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"#password"</span>);
+<span class="js-kw">const</span> <span class="js-var">hint</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"#passwordHint"</span>);
+
+<span class="js-var">passInput</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"input"</span>, () =&gt; {
+  <span class="js-kw">const</span> <span class="js-var">len</span> = <span class="js-var">passInput</span>.<span class="js-var">value</span>.<span class="js-var">length</span>;
+  <span class="js-var">hint</span>.<span class="js-var">textContent</span> = <span class="js-var">len</span> &gt;= <span class="js-num">8</span> ? <span class="js-str">"Heslo je dostatečně dlouhé"</span> : <span class="js-str">`Chybí ještě ${8 - len} znaků`</span>;
+});</code></pre></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 10: Interaktivní Event Bubbling Sandbox -->
+      <section class="slide" id="slide-10" data-title="Event Bubbling Sandbox">
+        <div class="slide-header">
+          <h2 class="slide-title">Interaktivní laboratoř: Bublání událostí &amp; Klávesnice</h2>
+          <p class="slide-subtitle">Klikněte na oranžové tlačítko a sledujte pořadí v logu. Pak zapněte <code>stopPropagation()</code> a zkuste to znovu.</p>
+        </div>
+        <div class="slide-content">
+          <div class="events-lab">
+            <div class="content-card">
+              <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;margin-bottom:0.6rem;cursor:pointer;">
+                <input type="checkbox" id="stopPropCheck" style="width:16px;height:16px;">
+                <span>Zapnout <code>e.stopPropagation()</code> na tlačítku</span>
+              </label>
+
+              <div class="bubble-outer" id="bubbleOuter">
+                <span style="font-size:0.78rem;color:#38bdf8;font-weight:700;">Sekce (Vnější rodič)</span>
+                <div class="bubble-middle" id="bubbleMiddle">
+                  <span style="font-size:0.78rem;color:#c084fc;font-weight:700;">Karta (Prostřední prvek)</span>
+                  <button type="button" class="bubble-btn" id="bubbleBtn">Klikni na mě (Tlačítko)</button>
+                </div>
+              </div>
+
+              <div style="margin-top:0.75rem;">
+                <input type="text" id="eventKeyInput" placeholder="Pište sem pro test události keydown..." style="width:100%;padding:0.45rem 0.65rem;border-radius:6px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);font-size:0.82rem;">
+              </div>
+            </div>
+
+            <div class="content-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <span class="badge badge-accent">Živý log událostí</span>
+                <button type="button" id="clearEventLogBtn" style="background:none;border:1px solid var(--border-subtle);border-radius:6px;padding:0.2rem 0.55rem;color:var(--text-secondary);cursor:pointer;font-size:0.75rem;">Vyčistit</button>
+              </div>
+              <div class="event-log-box" id="eventLogBox">
+                <div style="color:#94a3b8;">Klikněte na prvky vlevo a sledujte pořadí bublání...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 11: Časté chyby -->
+      <section class="slide" id="slide-11" data-title="Časté chyby u událostí">
+        <div class="slide-header">
+          <h2 class="slide-title">Nejčastější chyby při obsluze událostí</h2>
+          <p class="slide-subtitle">Drobnost v závorkách dokáže způsobit, že se akce spustí ještě před kliknutím.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">Chyba: Závorky u předané funkce</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-comment">// ŠPATNĚ: zavolá se ihned při načtení stránky!</span>
+<span class="js-var">btn</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"click"</span>, <span class="js-fn">saveData</span>());
+
+<span class="js-comment">// SPRÁVNĚ: předáme jen odkaz na funkci bez ():</span>
+<span class="js-var">btn</span>.<span class="js-fn">addEventListener</span>(<span class="js-str">"click"</span>, <span class="js-var">saveData</span>);</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">Chyba: Znovunačtení u submit</span>
+              <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                Když zapomenete <code>e.preventDefault()</code> u události <code>submit</code>, formulář odešle stránku, prohlížeč ji obnoví a celá vaše JS práce i výpis v konzoli zmizí během zlomku sekundy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 12: Shrnutí a opakovací otázky -->
+      <section class="slide" id="slide-12" data-title="Shrnutí a opakovací otázky">
+        <div class="slide-header">
+          <h2 class="slide-title">Shrnutí &amp; opakovací otázky</h2>
+          <p class="slide-subtitle">Ověřte si, zda rozumíte životu událostí v prohlížeči.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">01.</span>
+                <span>K čemu slouží <code>e.preventDefault()</code> u formuláře?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Zastaví výchozí akci prohlížeče – u formuláře zabrání jeho klasickému odeslání a znovunačtení celé stránky, takže data můžeme zpracovat v JavaScriptu.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">02.</span>
+                <span>Jaký je rozdíl mezi událostmi <code>input</code> a <code>change</code> u textového pole?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                <code>input</code> se spouští okamžitě při každém napsaném nebo smazaném znaku. <code>change</code> se spustí až poté, co uživatel pole opustí (klikne jinam) a hodnota se změnila.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">03.</span>
+                <span>Co je to Event Bubbling a jak ho můžeme zastavit?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Je to postupné šíření události od nejvnitřnějšího kliknutého prvku směrem nahoru k jeho rodičům. Zastavíme ho metodou <code>e.stopPropagation()</code>.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">04.</span>
+                <span>Proč se vyplatí použít delegování událostí (Event Delegation) na seznamu?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Stačí jeden posluchač na rodičovském prvku místo desítek posluchačů na každé položce, šetří paměť a automaticky funguje i pro položky přidané později za běhu stránky.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="controls-bar" aria-label="Ovládání prezentace">
+      <a href="../042-DOM-manipulace/index.html" class="control-btn" id="prevLessonBtn" title="Předchozí téma: 042 Práce s DOMem (Ctrl+Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+      </a>
+      <a href="../index.html" class="control-btn" id="moduleBtn" title="Katalog předmětu WEB">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      </a>
+      <a href="../044-OOP-v-JavaScriptu/index.html" class="control-btn" id="nextLessonBtn" title="Další téma: 044 OOP v JavaScriptu (Ctrl+Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+      </a>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="prevSlideBtn" title="Předchozí snímek (Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="slide-counter" id="slideCounter" title="Otevřít osnovu snímků">1 / 12</span>
+      <button class="control-btn btn-nav-primary" id="nextSlideBtn" title="Další snímek (Mezerník / Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="tocToggleBtn" title="Osnova tématu (M/O)">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </button>
+      <button class="control-btn" id="fullscreenBtn" title="Celá obrazovka (F)">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+      <button class="control-btn" id="helpToggleBtn" title="Klávesové zkratky (?)">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="8" y1="16" x2="16" y2="16"></line></svg>
+      </button>
+    </nav>
+
+    <aside class="toc-overlay" id="tocOverlay" aria-hidden="true">
+      <div class="toc-drawer">
+        <div class="toc-header">
+          <h3 class="toc-title">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            Osnova: Události v JS
+          </h3>
+          <button class="toc-close" id="tocCloseBtn" title="Zavřít osnovu">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="../../assets/js/presentation-core.js"></script>
+  <script src="events-playground.js"></script>
+</body>
+
+</html>

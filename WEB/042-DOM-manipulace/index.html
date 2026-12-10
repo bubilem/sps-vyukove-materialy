@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Téma 042: Práce s DOMem | WEB • SPŠ</title>
+  <meta name="description" content="Výuková prezentace SPŠ: Práce s DOMem v JavaScriptu – querySelector, textContent, innerHTML, classList, dataset, createElement, append, remove a traversing.">
+
+  <link rel="stylesheet" href="../../assets/css/presentation-core.css">
+  <link rel="stylesheet" href="../../assets/css/syntax/web.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-background">
+    <div class="bg-glow-1" style="background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);"></div>
+    <div class="bg-glow-2" style="background: radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%);"></div>
+    <div class="bg-grid-overlay"></div>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBarFill"></div>
+  </div>
+
+  <div class="presentation-container">
+
+    <header class="presentation-header">
+      <div class="header-left">
+        <nav class="breadcrumb-nav" aria-label="Drobečková navigace">
+          <a href="../../index.html" class="breadcrumb-link" title="Centrální rozcestník SPŠ">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Rozcestník SPŠ
+          </a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="../index.html" class="breadcrumb-link" title="Předmět WEB">WEB</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-item">042 Práce s DOMem</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="breadcrumbSlide">Snímek 1</span>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <span class="tag tag-exam" style="color: #fb923c; border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.12);">DOM &bull; Manipulace</span>
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Přepnout motiv (Dark / Light)">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="slide-viewport">
+
+      <!-- SNÍMEK 1: Titulní -->
+      <section class="slide slide--title active" id="slide-1" data-title="Práce s DOMem">
+        <div class="slide-content">
+          <div class="title-badge-group">
+            <span class="badge badge-accent">Předmět WEB &bull; Téma 042</span>
+            <span class="badge">Document Object Model</span>
+            <span class="badge" style="border-color: rgba(249, 115, 22, 0.4); color: #fb923c;">Výběr &bull; Úpravy &bull; Vkládání</span>
+          </div>
+          <h1 class="hero-title">Práce s DOMem v JavaScriptu</h1>
+          <p class="hero-subtitle">
+            Jak JavaScript vidí a mění živou HTML stránku &bull; Hledání prvků pomocí CSS selektorů (<code>querySelector</code>), bezpečná změna textu, přepínání CSS tříd (<code>classList</code>), práce s <code>data-*</code> atributy a dynamické vytváření i mazání prvků.
+          </p>
+
+          <div class="summary-grid" style="margin-top: 2rem; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #f97316;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Získání prvků
+              </h4>
+              <p><code>querySelector</code> využívá stejné selektory, jaké už znáte z CSS.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #38bdf8;"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                Úpravy &amp; Třídy
+              </h4>
+              <p>Bezpečný <code>textContent</code> a elegantní přepínání vzhledu přes <code>classList</code>.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #10b981;"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                Tvorba &amp; Mazání
+              </h4>
+              <p>Přidávání nových karet a řádků za běhu pomocí <code>createElement</code> a <code>append</code>.</p>
+            </div>
+            <div class="content-card">
+              <h4>
+                <svg class="icon" viewBox="0 0 24 24" style="color: #a855f7;"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line></svg>
+                Pohyb stromem
+              </h4>
+              <p>Hledání rodičů a potomků pomocí <code>closest()</code> a <code>children</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 2: Co je DOM strom -->
+      <section class="slide" id="slide-2" data-title="Co je DOM strom">
+        <div class="slide-header">
+          <h2 class="slide-title">Co je DOM (Document Object Model)?</h2>
+          <p class="slide-subtitle">HTML soubor je jen textový plán. Prohlížeč z něj v paměti postaví živý strom objektů, který může JS upravovat.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="dom-tree-box">
+document (kořen celé stránky)<br>
+└── &lt;html&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── &lt;head&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── &lt;title&gt; "Můj web"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└── &lt;body&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── &lt;h1 id="mainTitle"&gt; "Vítejte"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── &lt;ul class="menu"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── &lt;li&gt; "Domů"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── &lt;li&gt; "Kontakt"
+            </div>
+
+            <div class="content-card">
+              <span class="badge badge-accent">Proč je to důležité?</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                Když změníte prvek v DOMu pomocí JavaScriptu, <strong>původní <code>.html</code> soubor na disku se nezmění</strong> – změní se jen jeho živá verze v paměti prohlížeče (dokud stránku neobnovíte klávesou F5).
+              </p>
+              <div class="callout-box callout-info">
+                <strong>Vstupní brána:</strong> Celý DOM strom je v prohlížeči dostupný pod globálním objektem <code>document</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 3: Získání prvků -->
+      <section class="slide" id="slide-3" data-title="Získání prvků ze stránky">
+        <div class="slide-header">
+          <h2 class="slide-title">Získání prvků: <code>querySelector</code> a <code>querySelectorAll</code></h2>
+          <p class="slide-subtitle">Umíte CSS selektory z tématu 031? Pak už umíte i vybírat prvky v JavaScriptu.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Výběr jednoho vs. všech prvků</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-comment">// Vrátí PRVNÍ nalezený prvek (nebo null):</span>
+<span class="js-kw">const</span> <span class="js-var">title</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"#mainTitle"</span>);
+<span class="js-kw">const</span> <span class="js-var">submitBtn</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">".btn-primary"</span>);
+
+<span class="js-comment">// Vrátí SEZNAM (NodeList) všech prvků:</span>
+<span class="js-kw">const</span> <span class="js-var">cards</span> = <span class="js-var">document</span>.<span class="js-fn">querySelectorAll</span>(<span class="js-str">".product-card"</span>);
+
+<span class="js-var">cards</span>.<span class="js-fn">forEach</span>((<span class="js-var">card</span>) =&gt; {
+  <span class="js-var">console</span>.<span class="js-fn">log</span>(<span class="js-var">card</span>.<span class="js-var">textContent</span>);
+});</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Starší metody (když je potkáte v kódu)</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <li><code>document.getElementById("id")</code> – hledá jen podle ID (bez <code>#</code>).</li>
+                <li><code>document.getElementsByClassName("trida")</code> – starší živá kolekce.</li>
+              </ul>
+              <div class="callout-box callout-success">
+                <strong>Doporučení:</strong> Používejte sjednoceně <code>querySelector</code> a <code>querySelectorAll</code> – podporují i složené selektory jako <code>.nav &gt; a.active</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 4: Úprava obsahu -->
+      <section class="slide" id="slide-4" data-title="Změna obsahu: textContent vs innerHTML">
+        <div class="slide-header">
+          <h2 class="slide-title">Úprava obsahu: <code>textContent</code> vs. <code>innerHTML</code></h2>
+          <p class="slide-subtitle">Jak změnit text na stránce bezpečně a kdy si dát pozor na bezpečnostní díru XSS.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">textContent (bezpečná volba pro text)</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">badge</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">".cart-count"</span>);
+<span class="js-var">badge</span>.<span class="js-var">textContent</span> = <span class="js-str">"3 položky"</span>;
+
+<span class="js-comment">// Značky HTML se nevykonají, vypíšou se doslova:</span>
+<span class="js-var">badge</span>.<span class="js-var">textContent</span> = <span class="js-str">"&lt;b&gt;Ahoj&lt;/b&gt;"</span>; <span class="js-comment">// zobrazí "&lt;b&gt;Ahoj&lt;/b&gt;"</span></code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">innerHTML (vkládání HTML značek)</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">box</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">".status-box"</span>);
+<span class="js-var">box</span>.<span class="js-var">innerHTML</span> = <span class="js-str">"&lt;strong&gt;Hotovo!&lt;/strong&gt;"</span>;</code></pre></div>
+              <div class="callout-box callout-warn">
+                <strong>Pozor na XSS útok!</strong> Nikdy nevkládejte přes <code>innerHTML</code> text, který napsal uživatel (komentář, přezdívka) – mohl by tam podstrčit škodlivý <code>&lt;script&gt;</code>. Pro uživatelský text vždy použijte <code>textContent</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 5: Vzhled a classList -->
+      <section class="slide" id="slide-5" data-title="Vzhled a classList">
+        <div class="slide-header">
+          <h2 class="slide-title">Úprava vzhledu: Proč milujeme <code>classList</code></h2>
+          <p class="slide-subtitle">Místo psaní CSS stylů přímo do JavaScriptu si styly připravte v CSS a v JS jen přepínejte třídy.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Práce s CSS třídami</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">modal</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">".modal"</span>);
+
+<span class="js-var">modal</span>.<span class="js-var">classList</span>.<span class="js-fn">add</span>(<span class="js-str">"is-open"</span>);      <span class="js-comment">// přidá třídu</span>
+<span class="js-var">modal</span>.<span class="js-var">classList</span>.<span class="js-fn">remove</span>(<span class="js-str">"is-open"</span>);   <span class="js-comment">// odebere třídu</span>
+<span class="js-var">modal</span>.<span class="js-var">classList</span>.<span class="js-fn">toggle</span>(<span class="js-str">"dark-mode"</span>); <span class="js-comment">// přepne (zap/vyp)</span>
+<span class="js-var">modal</span>.<span class="js-var">classList</span>.<span class="js-fn">contains</span>(<span class="js-str">"is-open"</span>); <span class="js-comment">// vrátí true/false</span></code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge">Kdy použít <code>element.style</code>?</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-comment">// Hodí se pro dynamické hodnoty vypočítané za běhu:</span>
+<span class="js-var">progressBar</span>.<span class="js-var">style</span>.<span class="js-var">width</span> = <span class="js-str">`${percent}%`</span>;
+<span class="js-var">tooltip</span>.<span class="js-var">style</span>.<span class="js-var">transform</span> = <span class="js-str">`translateX(${x}px)`</span>;</code></pre></div>
+              <p style="font-size: 0.83rem; color: var(--text-secondary);">
+                Poznámka: Vlastnosti s pomlčkou v CSS se v JS píší v <code>camelCase</code> (např. <code>background-color</code> $\rightarrow$ <code>style.backgroundColor</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 6: Atributy a dataset -->
+      <section class="slide" id="slide-6" data-title="Atributy a dataset">
+        <div class="slide-header">
+          <h2 class="slide-title">Práce s atributy a vlastními <code>data-*</code> daty</h2>
+          <p class="slide-subtitle">Jak číst a měnit odkazy, obrázky, zakázaná tlačítka nebo skrytá ID produktů.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Standardní atributy</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">link</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">"a.docs"</span>);
+<span class="js-var">link</span>.<span class="js-fn">setAttribute</span>(<span class="js-str">"href"</span>, <span class="js-str">"https://example.com"</span>);
+<span class="js-kw">const</span> <span class="js-var">url</span> = <span class="js-var">link</span>.<span class="js-fn">getAttribute</span>(<span class="js-str">"href"</span>);
+
+<span class="js-comment">// U formulářů a tlačítek přímo jako vlastnost:</span>
+<span class="js-var">submitBtn</span>.<span class="js-var">disabled</span> = <span class="js-kw">true</span>;
+<span class="js-kw">const</span> <span class="js-var">userEmail</span> = <span class="js-var">emailInput</span>.<span class="js-var">value</span>;</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Vlastní <code>data-*</code> atributy (dataset)</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="html-comm">&lt;!-- HTML: --&gt;</span>
+<span class="html-tag">&lt;button</span> <span class="html-attr">data-product-id</span>=<span class="html-val">"42"</span> <span class="html-attr">data-price</span>=<span class="html-val">"299"</span><span class="html-tag">&gt;</span>Koupit<span class="html-tag">&lt;/button&gt;</span>
+
+<span class="js-comment">// JavaScript (pomlčky se změní na camelCase):</span>
+<span class="js-kw">const</span> <span class="js-var">id</span> = <span class="js-var">btn</span>.<span class="js-var">dataset</span>.<span class="js-var">productId</span>; <span class="js-comment">// "42"</span>
+<span class="js-kw">const</span> <span class="js-var">price</span> = <span class="js-fn">Number</span>(<span class="js-var">btn</span>.<span class="js-var">dataset</span>.<span class="js-var">price</span>); <span class="js-comment">// 299</span></code></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 7: Vytváření a vkládání prvků -->
+      <section class="slide" id="slide-7" data-title="Vytváření a vkládání prvků">
+        <div class="slide-header">
+          <h2 class="slide-title">Vytváření a vkládání nových prvků do stránky</h2>
+          <p class="slide-subtitle">Když uživatel přidá úkol do To-Do listu nebo zprávu do chatu, JS musí vyrobit nový HTML prvek.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">3 kroky: Vytvořit &rarr; Nastavit &rarr; Vložit</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-comment">// 1. Vytvoříme prvek v paměti (zatím není vidět)</span>
+<span class="js-kw">const</span> <span class="js-var">newItem</span> = <span class="js-var">document</span>.<span class="js-fn">createElement</span>(<span class="js-str">"li"</span>);
+
+<span class="js-comment">// 2. Nastavíme obsah a CSS třídu</span>
+<span class="js-var">newItem</span>.<span class="js-var">textContent</span> = <span class="js-str">"Naučit se DOM"</span>;
+<span class="js-var">newItem</span>.<span class="js-var">classList</span>.<span class="js-fn">add</span>(<span class="js-str">"task-item"</span>);
+
+<span class="js-comment">// 3. Vložíme do existujícího seznamu na stránce</span>
+<span class="js-kw">const</span> <span class="js-var">list</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">".task-list"</span>);
+<span class="js-var">list</span>.<span class="js-fn">append</span>(<span class="js-var">newItem</span>);</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #38bdf8; color: #38bdf8;">Kam přesně prvek vložit?</span>
+              <ul class="styled-list" style="font-size: 0.85rem; margin-top: 0.55rem;">
+                <li><code>parent.append(el)</code> – na <strong>konec</strong> dovnitř rodiče.</li>
+                <li><code>parent.prepend(el)</code> – na <strong>začátek</strong> dovnitř rodiče.</li>
+                <li><code>target.before(el)</code> – těsně <strong>před</strong> vybraný prvek.</li>
+                <li><code>target.after(el)</code> – těsně <strong>za</strong> vybraný prvek.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 8: Mazání a nahrazování -->
+      <section class="slide" id="slide-8" data-title="Mazání a přesouvání prvků">
+        <div class="slide-header">
+          <h2 class="slide-title">Mazání, přesouvání a čištění prvků</h2>
+          <p class="slide-subtitle">Stejně snadno, jak prvky přidáváte, je můžete z DOM stromu i odstranit.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Odstranění prvku</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">alertBanner</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">".cookie-banner"</span>);
+<span class="js-var">alertBanner</span>.<span class="js-fn">remove</span>(); <span class="js-comment">// smaže prvek ze stránky</span>
+
+<span class="js-comment">// Rychlé vyprázdnění celého seznamu:</span>
+<span class="js-var">list</span>.<span class="js-fn">replaceChildren</span>();</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #a855f7; color: #c084fc;">Přesun existujícího prvku</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                Jeden DOM uzel může být ve stránce vždy jen na jednom místě. Pokud vezmete existující kartu a zavoláte na jiném kontejneru <code>otherBox.append(existingCard)</code>, karta se z původního místa <strong>automaticky přesune</strong> (nezkopíruje).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 9: Pohyb po DOM stromu -->
+      <section class="slide" id="slide-9" data-title="Pohyb po DOM stromu">
+        <div class="slide-header">
+          <h2 class="slide-title">Pohyb po DOM stromu (Traversing)</h2>
+          <p class="slide-subtitle">Jak z konkrétního tlačítka najít celou jeho kartu nebo sousední prvek.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge badge-accent">Hledání nahoru a dolů</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.5rem 0;"><pre><code><span class="js-comment">// Nejbližší nadřazený prvek odpovídající selektoru:</span>
+<span class="js-kw">const</span> <span class="js-var">card</span> = <span class="js-var">deleteBtn</span>.<span class="js-fn">closest</span>(<span class="js-str">".product-card"</span>);
+
+<span class="js-comment">// Přímý rodič a přímé děti:</span>
+<span class="js-var">el</span>.<span class="js-var">parentElement</span>;
+<span class="js-var">el</span>.<span class="js-var">children</span>;
+<span class="js-var">el</span>.<span class="js-var">firstElementChild</span>;
+<span class="js-var">el</span>.<span class="js-var">nextElementSibling</span>;</code></pre></div>
+            </div>
+
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Praktický scénář: Tlačítko Smazat</span>
+              <p style="font-size: 0.86rem; margin-top: 0.5rem;">
+                Máte v e-shopu 20 karet produktů a v každé je tlačítko „Odebrat“. Díky <code>btn.closest(".product-card").remove()</code> nemusíte řešit, kolikátá karta to je – JS sám najde nejbližší obalující kartu a smaže ji.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 10: Live DOM Builder -->
+      <section class="slide" id="slide-10" data-title="Live DOM Builder">
+        <div class="slide-header">
+          <h2 class="slide-title">Interaktivní laboratoř: Live DOM Builder</h2>
+          <p class="slide-subtitle">Klikejte na operace vpravo a sledujte v reálném čase změnu karty vlevo i odpovídající JS kód.</p>
+        </div>
+        <div class="slide-content">
+          <div class="dom-lab">
+            <div class="dom-preview-card" id="domPreviewCard">
+              <span class="badge badge-accent" style="font-size:0.72rem;">#card (Živý DOM prvek)</span>
+              <h3 id="domPreviewTitle" style="margin: 0.5rem 0 0.25rem;">Můj seznam úkolů</h3>
+              <ul class="dom-task-list" id="domTaskList">
+                <li class="dom-task-item">Koupit klávesnici</li>
+                <li class="dom-task-item">Dodělat web do školy</li>
+              </ul>
+            </div>
+
+            <div class="content-card">
+              <div style="display:flex;gap:0.5rem;align-items:center;">
+                <input type="text" id="domTitleInput" value="Nákup na víkend" style="flex:1;padding:0.45rem 0.6rem;border-radius:6px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);font-size:0.82rem;">
+                <button type="button" class="dom-action-btn" id="btnDomSetTitle">Změnit nadpis</button>
+              </div>
+
+              <div class="dom-btn-grid">
+                <button type="button" class="dom-action-btn" id="btnDomHighlight">classList.toggle("is-highlighted")</button>
+                <button type="button" class="dom-action-btn" id="btnDomCompact">classList.toggle("is-compact")</button>
+                <button type="button" class="dom-action-btn" id="btnDomAddItem">createElement + append(&lt;li&gt;)</button>
+                <button type="button" class="dom-action-btn" id="btnDomRemoveLast">lastElementChild.remove()</button>
+              </div>
+              <button type="button" class="dom-action-btn" id="btnDomReset" style="width:100%;margin-top:0.5rem;">Resetovat DOM</button>
+
+              <div class="dom-code-log" id="domCodeLog">// Klikněte na libovolné tlačítko výše...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 11: Časté chyby -->
+      <section class="slide" id="slide-11" data-title="Časté chyby při práci s DOM">
+        <div class="slide-header">
+          <h2 class="slide-title">Nejčastější chyby při práci s DOMem</h2>
+          <p class="slide-subtitle">Tyto 3 chyby potká v začátcích úplně každý – naučte se je rozpoznat na první pohled.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">1. Cannot read properties of null</span>
+              <p style="font-size: 0.85rem; margin-top: 0.45rem;">
+                <code>querySelector(".tlacitko")</code> nenašel prvek (překlep v selektoru nebo chybí <code>defer</code> u skriptu) a vrátil <code>null</code>. Na <code>null</code> pak nelze měnit text.
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">2. Zapomenutá tečka / mřížka</span>
+              <p style="font-size: 0.85rem; margin-top: 0.45rem;">
+                <code>querySelector("card")</code> hledá HTML značku <code>&lt;card&gt;</code>, ne třídu <code>.card</code> ani ID <code>#card</code>!
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #f43f5e; color: #fb7185;">3. Záměna querySelectorAll za jeden prvek</span>
+              <p style="font-size: 0.85rem; margin-top: 0.45rem;">
+                <code>querySelectorAll(".btn")</code> vrací seznam. Nemůžete napsat <code>btns.classList.add(...)</code> – musíte seznam projít přes <code>forEach</code>.
+              </p>
+            </div>
+            <div class="content-card">
+              <span class="badge" style="border-color: #10b981; color: #34d399;">Správná kontrola před úpravou</span>
+              <div class="code-block" style="font-size: 0.78rem; margin: 0.4rem 0;"><pre><code><span class="js-kw">const</span> <span class="js-var">el</span> = <span class="js-var">document</span>.<span class="js-fn">querySelector</span>(<span class="js-str">".banner"</span>);
+<span class="js-kw">if</span> (<span class="js-var">el</span>) { <span class="js-var">el</span>.<span class="js-var">textContent</span> = <span class="js-str">"OK"</span>; }</code></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SNÍMEK 12: Shrnutí a opakovací otázky -->
+      <section class="slide" id="slide-12" data-title="Shrnutí a opakovací otázky">
+        <div class="slide-header">
+          <h2 class="slide-title">Shrnutí &amp; opakovací otázky</h2>
+          <p class="slide-subtitle">Ověřte si, zda bezpečně ovládáte práci s DOM stromem.</p>
+        </div>
+        <div class="slide-content">
+          <div class="grid-2-col">
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">01.</span>
+                <span>Proč je bezpečnější použít <code>textContent</code> než <code>innerHTML</code> pro text od uživatele?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                <code>textContent</code> vloží text doslova a nevyhodnocuje v něm žádné HTML značky. Tím chrání web před XSS útokem (podstrčením škodlivého HTML či skriptu).
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">02.</span>
+                <span>Co udělá metoda <code>element.classList.toggle("active")</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Funguje jako vypínač: pokud prvek třídu <code>active</code> ještě nemá, přidá ji. Pokud ji už má, odebere ji.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">03.</span>
+                <span>Když vytvoříte prvek pomocí <code>document.createElement("div")</code>, proč ještě není na stránce vidět?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Prvek zatím existuje pouze v paměti. Aby se zobrazil na stránce, musíte ho připojit k existujícímu prvku v DOMu (např. pomocí <code>append()</code> nebo <code>prepend()</code>).
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="question-title">
+                <span class="question-num">04.</span>
+                <span>Jak přečtete v JavaScriptu hodnotu z HTML atributu <code>data-user-role="admin"</code>?</span>
+              </div>
+              <button class="question-btn" type="button">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                Zobrazit odpověď
+              </button>
+              <div class="question-hint">
+                Pomocí vlastnosti <code>element.dataset.userRole</code> (názvy s pomlčkami po <code>data-</code> se automaticky převedou na camelCase).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="controls-bar" aria-label="Ovládání prezentace">
+      <a href="../041-Zakladni-syntaxe-JS/index.html" class="control-btn" id="prevLessonBtn" title="Předchozí téma: 041 Základní syntaxe JS (Ctrl+Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+      </a>
+      <a href="../index.html" class="control-btn" id="moduleBtn" title="Katalog předmětu WEB">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      </a>
+      <a href="../043-Udalosti-v-JS/index.html" class="control-btn" id="nextLessonBtn" title="Další téma: 043 Události v JS (Ctrl+Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+      </a>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="prevSlideBtn" title="Předchozí snímek (Šipka vlevo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="slide-counter" id="slideCounter" title="Otevřít osnovu snímků">1 / 12</span>
+      <button class="control-btn btn-nav-primary" id="nextSlideBtn" title="Další snímek (Mezerník / Šipka vpravo)">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+
+      <div class="controls-divider"></div>
+
+      <button class="control-btn" id="tocToggleBtn" title="Osnova tématu (M/O)">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </button>
+      <button class="control-btn" id="fullscreenBtn" title="Celá obrazovka (F)">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+      <button class="control-btn" id="helpToggleBtn" title="Klávesové zkratky (?)">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="6" y1="8" x2="6.01" y2="8"></line><line x1="10" y1="8" x2="10.01" y2="8"></line><line x1="14" y1="8" x2="14.01" y2="8"></line><line x1="18" y1="8" x2="18.01" y2="8"></line><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="10" y1="12" x2="10.01" y2="12"></line><line x1="14" y1="12" x2="14.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line><line x1="8" y1="16" x2="16" y2="16"></line></svg>
+      </button>
+    </nav>
+
+    <aside class="toc-overlay" id="tocOverlay" aria-hidden="true">
+      <div class="toc-drawer">
+        <div class="toc-header">
+          <h3 class="toc-title">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            Osnova: Práce s DOMem
+          </h3>
+          <button class="toc-close" id="tocCloseBtn" title="Zavřít osnovu">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <ul class="toc-list" id="tocList"></ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="../../assets/js/presentation-core.js"></script>
+  <script src="dom-playground.js"></script>
+</body>
+
+</html>
